@@ -626,6 +626,25 @@
       }));
     }
 
+    async function fetchJsonSafe(url, retries = 1) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const res = await fetch(url);
+        const text = await res.text();
+        const trimmed = text.trimStart();
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        if (trimmed.startsWith('<!doctype') || trimmed.startsWith('<html')) {
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, 700));
+            continue;
+          }
+          throw new Error('Источник вернул HTML-проверку вместо JSON (лимит или антибот)');
+        }
+        return JSON.parse(text);
+      }
+    }
+
     async function fetchMangaDexChapters(mdId) {
       const limit = 100;
       let offset = 0;
@@ -770,6 +789,7 @@
       if (!res.ok) throw new Error('Не удалось получить страницы MangaLib');
       const json = await res.json();
       const pages = json.data?.pages || [];
+      onerror="if(!this.dataset.retry){this.dataset.retry='1';setTimeout(()=>{this.src=this.src.split('#')[0]+'#r='+Date.now();},800);}else{this.src='https://placehold.co/800x1100/18181b/a1a1aa?text=Ошибка+стр.';}"
       return pages.map(p => {
         const raw = p.url || p.image || '';
         const full = raw.startsWith('http') ? raw : `${server}${raw.startsWith('/') ? '' : '/'}${raw}`;
@@ -1381,7 +1401,7 @@
 
       document.getElementById('reader-scroll-area').scrollTop = 0;
       renderReaderPages();
-      preloadPages(readerState.pages, 0, readerState.pages.length);
+      preloadPages(readerState.pages, 0, 3);
     }
 
     // =========================================================================

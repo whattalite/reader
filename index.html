@@ -70,7 +70,6 @@
     body.theme-light { background: #dfe3ea; }
     body.theme-sepia { background: #d5c7ad; }
 
-    /* Mobile-first native frame on desktop */
     .app-shell {
       background: var(--bg-app);
       color: var(--text-main);
@@ -104,7 +103,6 @@
     .accent-soft { background: var(--accent-soft); color: var(--accent); }
     .nav-blur { background: var(--nav-bg); backdrop-filter: blur(16px); border-color: var(--border-color); }
 
-    /* Hide scrollbars cleanly */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -140,7 +138,7 @@
     <header class="sticky top-0 z-20 nav-blur border-b px-4 pt-3 pb-2.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl accent-bg flex items-center justify-center shadow-lg shadow-violet-600/20">
-          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
           </svg>
         </div>
@@ -149,19 +147,16 @@
           <p id="header-subtitle" class="text-[11px] text-muted leading-tight">Поиск • Русский перевод</p>
         </div>
       </div>
-      <div class="flex items-center gap-1.5">
-        <button id="btn-quick-source" class="px-2.5 py-1.5 rounded-xl surface-2 text-[11px] font-medium flex items-center gap-1.5 border border-theme active:scale-95 transition">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span id="active-source-badge">MangaDex RU</span>
-        </button>
-      </div>
+      <button id="btn-quick-source" class="px-2.5 py-1.5 rounded-xl surface-2 text-[11px] font-medium flex items-center gap-1.5 border border-theme active:scale-95 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span id="active-source-badge">MangaDex RU</span>
+      </button>
     </header>
 
     <!-- Scrollable Main Content -->
     <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-24">
       <!-- TAB: SEARCH -->
       <section id="tab-search" class="px-4 pt-3 pb-4 space-y-4">
-        <!-- Search Input -->
         <div class="relative">
           <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-muted">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -176,10 +171,8 @@
           </button>
         </div>
 
-        <!-- Source Filter Pills -->
         <div id="search-source-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
 
-        <!-- Quick Suggestions -->
         <div id="quick-tags" class="flex gap-1.5 overflow-x-auto no-scrollbar">
           <button data-q="Берсерк" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Берсерк</button>
           <button data-q="Naruto" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Наруто</button>
@@ -188,10 +181,8 @@
           <button data-q="Solo Leveling" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Поднятие уровня</button>
         </div>
 
-        <!-- Status Notice -->
         <div id="search-notice" class="hidden rounded-2xl p-3 surface border border-theme text-xs flex items-start gap-2.5"></div>
 
-        <!-- Search Results Grid -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h2 id="results-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Популярное на русском</h2>
@@ -203,7 +194,6 @@
 
       <!-- TAB: LIBRARY -->
       <section id="tab-library" class="hidden px-4 pt-3 pb-4 space-y-4">
-        <!-- Collection Filter Tabs -->
         <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl surface border border-theme">
           <button data-col="reading" class="col-tab py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
             <span>Читаю</span>
@@ -224,7 +214,6 @@
 
       <!-- TAB: SETTINGS -->
       <section id="tab-settings" class="hidden px-4 pt-3 pb-6 space-y-4">
-        <!-- Theme -->
         <div class="surface border border-theme rounded-2xl p-4 space-y-3">
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -237,7 +226,6 @@
           </div>
         </div>
 
-        <!-- Sources Manager -->
         <div class="surface border border-theme rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -249,16 +237,15 @@
           <div id="settings-sources" class="space-y-2"></div>
 
           <div class="pt-2 border-t border-theme space-y-1.5">
-            <label for="cors-proxy-input" class="block text-xs font-medium text-muted">CORS-прокси URL (необязательно)</label>
-            <input id="cors-proxy-input" type="url" placeholder="https://corsproxy.io/?"
+            <label for="cors-proxy-input" class="block text-xs font-medium text-muted">CORS-прокси (Cloudflare Worker)</label>
+            <input id="cors-proxy-input" type="url" placeholder="https://dry-disk-bf05.<субдомен>.workers.dev/?url="
               class="w-full px-3 py-2 rounded-xl surface-2 border border-theme text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/50" />
             <p class="text-[11px] text-muted leading-relaxed">
-              MangaDex работает напрямую без прокси. Для парсинга MangaLib, ReadManga и Remanga браузеру может понадобиться ваш CORS-прокси.
+              Используется для всех API, обложек и страниц манги (MangaDex, MangaLib, Remanga, ReadManga). Обязательно заканчивается на <code>?url=</code>.
             </p>
           </div>
         </div>
 
-        <!-- Reader Defaults -->
         <div class="surface border border-theme rounded-2xl p-4 space-y-3">
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -281,7 +268,7 @@
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input id="setting-auto-complete" type="checkbox" class="sr-only peer" />
-              <div class="w-10 h-5.5 bg-gray-600/50 peer-focus:outline-none rounded-full peer peer-checked:bg-violet-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:after:translate-x-[18px]"></div>
+              <div class="w-10 h-5 bg-gray-600/50 rounded-full peer peer-checked:bg-violet-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-[20px]"></div>
             </label>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-theme">
@@ -291,12 +278,11 @@
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input id="setting-auto-save" type="checkbox" class="sr-only peer" />
-              <div class="w-10 h-5.5 bg-gray-600/50 peer-focus:outline-none rounded-full peer peer-checked:bg-violet-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:after:translate-x-[18px]"></div>
+              <div class="w-10 h-5 bg-gray-600/50 rounded-full peer peer-checked:bg-violet-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-[20px]"></div>
             </label>
           </div>
         </div>
 
-        <!-- Backup / Clear -->
         <div class="surface border border-theme rounded-2xl p-4 space-y-2.5">
           <h3 class="text-sm font-semibold mb-1">Данные и резервная копия</h3>
           <div class="grid grid-cols-2 gap-2">
@@ -319,7 +305,7 @@
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <span class="text-[11px] font-medium">Поиск</span>
       </button>
-      <button data-tab="library" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition relative">
+      <button data-tab="library" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
         <span class="text-[11px] font-medium">Библиотека</span>
       </button>
@@ -332,7 +318,6 @@
     <!-- MANGA DETAILS MODAL -->
     <div id="details-modal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm">
       <div class="w-full sm:max-w-[430px] h-[92dvh] sm:h-[90dvh] rounded-t-3xl sm:rounded-3xl surface border border-theme flex flex-col overflow-hidden animate-slide-up">
-        <!-- Modal Header -->
         <div class="flex items-center justify-between px-4 py-3 border-b border-theme">
           <span id="detail-source-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold accent-soft">MangaDex RU</span>
           <button id="btn-close-details" class="w-8 h-8 rounded-full surface-2 flex items-center justify-center border border-theme active:scale-90 transition">
@@ -340,7 +325,6 @@
           </button>
         </div>
 
-        <!-- Modal Body -->
         <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
           <div class="flex gap-3.5">
             <img id="detail-cover" src="" alt="" class="w-28 h-40 object-cover rounded-2xl shadow-lg bg-black/30 flex-shrink-0" />
@@ -356,7 +340,6 @@
             </div>
           </div>
 
-          <!-- Status Selector -->
           <div class="space-y-1.5">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Статус в коллекции</p>
             <div class="grid grid-cols-3 gap-2">
@@ -367,13 +350,11 @@
             <button id="btn-remove-status" class="hidden w-full py-1.5 text-[11px] text-rose-400 font-medium">Убрать из коллекции</button>
           </div>
 
-          <!-- Description -->
           <div class="surface-2 rounded-2xl p-3 border border-theme">
             <p id="detail-desc" class="text-xs leading-relaxed text-muted line-clamp-3"></p>
             <button id="btn-toggle-desc" class="text-[11px] font-semibold text-violet-400 mt-1">Показать полностью</button>
           </div>
 
-          <!-- Chapters List -->
           <div class="space-y-2 pb-4">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-semibold uppercase tracking-wider text-muted">Главы <span id="detail-chapters-count"></span></h3>
@@ -387,10 +368,8 @@
 
     <!-- FULL-SCREEN READER OVERLAY -->
     <div id="reader-overlay" class="hidden fixed inset-0 z-50 bg-black flex flex-col">
-      <!-- Dimming layer -->
       <div id="reader-dim-layer" class="pointer-events-none fixed inset-0 z-10 bg-black transition-opacity" style="opacity: 0;"></div>
 
-      <!-- Top Reader Bar -->
       <div id="reader-top-bar" class="fixed top-0 inset-x-0 z-30 bg-black/85 backdrop-blur-md border-b border-white/10 px-3 py-2.5 flex items-center justify-between transition-transform duration-200">
         <button id="btn-close-reader" class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center active:scale-90 transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
@@ -400,16 +379,14 @@
           <p id="reader-chapter-title" class="text-[11px] text-gray-300 truncate"></p>
         </div>
         <button id="btn-toggle-reader-settings" class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center active:scale-90 transition">
-          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
 
-      <!-- Reader Pages Container -->
       <div id="reader-scroll-area" class="flex-1 overflow-y-auto no-scrollbar bg-black flex flex-col items-center">
         <div id="reader-pages" class="w-full flex flex-col items-center min-h-dvh justify-center"></div>
       </div>
 
-      <!-- Reader Quick Settings Panel -->
       <div id="reader-settings-panel" class="hidden fixed bottom-20 left-3 right-3 sm:left-auto sm:right-auto sm:w-[400px] sm:self-center z-40 rounded-2xl bg-[#161922]/95 backdrop-blur-xl border border-white/15 p-4 space-y-3 text-white shadow-2xl">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold">Настройки чтения</span>
@@ -440,7 +417,6 @@
         </div>
       </div>
 
-      <!-- Bottom Reader Bar -->
       <div id="reader-bottom-bar" class="fixed bottom-0 inset-x-0 z-30 bg-black/85 backdrop-blur-md border-t border-white/10 px-4 py-3 flex items-center justify-between gap-3 transition-transform duration-200">
         <button id="btn-prev-chapter" class="px-3.5 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold disabled:opacity-35 active:scale-95 transition">← Пред.</button>
         <div class="text-center flex-1">
@@ -456,15 +432,17 @@
 
   <script>
     // =========================================================================
-    // STATE & DEFAULT DATA
+    // STATE & CONFIG
     // =========================================================================
-    const STORAGE_KEY = 'mangareader_ru_v1';
+    const STORAGE_KEY = 'mangareader_ru_v2';
+    // Укажите здесь URL вашего Cloudflare Worker (с ?url= на конце)
+    const DEFAULT_PROXY = 'https://dry-disk-bf05.whattal1te.workers.dev/?url=';
 
     const SOURCES = [
-      { id: 'mangadex', name: 'MangaDex RU', desc: 'Официальный API, работает напрямую', live: true },
-      { id: 'mangalib', name: 'MangaLib', desc: 'Популярный RU-каталог (нужен CORS-прокси)', live: false },
-      { id: 'readmanga', name: 'ReadManga', desc: 'Классический RU-архив (нужен CORS-прокси)', live: false },
-      { id: 'remanga', name: 'Remanga', desc: 'Манхва и манга на русском (нужен CORS-прокси)', live: false }
+      { id: 'mangadex', name: 'MangaDex RU', desc: 'Официальный API, полные главы RU', live: true },
+      { id: 'mangalib', name: 'MangaLib', desc: 'API cdnlibs.org (Site-Id: 1)', live: true },
+      { id: 'remanga', name: 'Remanga', desc: 'API api.remanga.org', live: true },
+      { id: 'readmanga', name: 'ReadManga', desc: 'HTML-парсер readmanga.live', live: true }
     ];
 
     const DEMO_CATALOG = [
@@ -478,48 +456,7 @@
         tags: ['Фэнтези', 'Экшен', 'Драма', 'Сэйнэн'],
         demoChapters: [
           { id: 'd1', chapter: '1', title: 'Чёрный Мечник', pages: 4 },
-          { id: 'd2', chapter: '2', title: 'Клеймо', pages: 4 },
-          { id: 'd3', chapter: '3', title: 'Стражи желаний', pages: 4 }
-        ]
-      },
-      {
-        id: 'demo-naruto',
-        source: 'mangalib',
-        title: 'Наруто',
-        author: 'Масаси Кисимото',
-        cover: 'https://placehold.co/320x460/2b1e16/fdba74?text=%D0%9D%D0%90%D0%A0%D0%A3%D0%A2%D0%9E',
-        desc: 'Юный ниндзя Наруто Удзумаки мечтает стать Хокаге и заслужить признание всей деревни, преодолевая тяжёлые испытания вместе с командой №7.',
-        tags: ['Сёнэн', 'Приключения', 'Боевые искусства'],
-        demoChapters: [
-          { id: 'n1', chapter: '1', title: 'Удзумаки Наруто!', pages: 4 },
-          { id: 'n2', chapter: '2', title: 'Конохамару!', pages: 4 }
-        ]
-      },
-      {
-        id: 'demo-solo',
-        source: 'remanga',
-        title: 'Поднятие уровня в одиночку',
-        author: 'Чхугон',
-        cover: 'https://placehold.co/320x460/121e33/93c5fd?text=SOLO+LEVELING',
-        desc: 'Сон Джин-Ву — слабейший охотник E-ранга, который после таинственного двойного подземелья получает уникальную систему прокачки.',
-        tags: ['Манхва', 'Фэнтези', 'Экшен'],
-        demoChapters: [
-          { id: 's1', chapter: '1', title: 'Пробуждение Системы', pages: 4 },
-          { id: 's2', chapter: '2', title: 'Двойное подземелье', pages: 4 },
-          { id: 's3', chapter: '3', title: 'Первая миссия', pages: 4 }
-        ]
-      },
-      {
-        id: 'demo-onepiece',
-        source: 'readmanga',
-        title: 'Ван-Пис',
-        author: 'Эйитиро Ода',
-        cover: 'https://placehold.co/320x460/15262e/67e8f9?text=ONE+PIECE',
-        desc: 'Манки Д. Луффи собирает команду пиратов Соломенной Шляпы и отправляется на Гранд Лайн в поисках легендарного сокровища.',
-        tags: ['Сёнэн', 'Приключения', 'Комедия'],
-        demoChapters: [
-          { id: 'o1', chapter: '1', title: 'На заре приключений', pages: 4 },
-          { id: 'o2', chapter: '2', title: 'Тот самый Луффи', pages: 4 }
+          { id: 'd2', chapter: '2', title: 'Клеймо', pages: 4 }
         ]
       }
     ];
@@ -527,17 +464,17 @@
     const defaultState = {
       theme: 'dark',
       activeSource: 'mangadex',
-      enabledSources: ['mangadex', 'mangalib', 'readmanga', 'remanga'],
-      corsProxy: 'https://dry-disk-bf05.whattal1te.workers.dev/?url=',
+      enabledSources: ['mangadex', 'mangalib', 'remanga', 'readmanga'],
+      corsProxy: DEFAULT_PROXY.includes('whattal1te') ? '' : DEFAULT_PROXY,
       reader: {
-        mode: 'vertical', // vertical | horizontal
-        width: 'auto', // auto | full | narrow
+        mode: 'vertical',
+        width: 'auto',
         dim: 0,
         gap: 0,
         autoComplete: true,
         autoSave: true
       },
-      library: {} // { [mangaId]: { ...manga, status: 'reading'|'plan'|'completed', readChapters: [], lastChapterId, lastChapterNum, updatedAt } }
+      library: {}
     };
 
     let state = loadState();
@@ -546,6 +483,7 @@
     let currentManga = null;
     let currentChapters = [];
     let chaptersSortDesc = true;
+    let mangaLibImageServerCache = null;
     let readerState = {
       chapterIndex: 0,
       pages: [],
@@ -565,7 +503,7 @@
           reader: { ...defaultState.reader, ...(parsed.reader || {}) },
           library: parsed.library || {}
         };
-      } catch (e) {
+      } catch {
         return structuredClone(defaultState);
       }
     }
@@ -578,12 +516,23 @@
       }
     }
 
+    function buildProxyUrl(targetUrl) {
+      if (!targetUrl || targetUrl.startsWith('data:') || targetUrl.startsWith('https://placehold.co')) {
+        return targetUrl;
+      }
+      const proxy = (state.corsProxy || '').trim();
+      if (!proxy || proxy.includes('<ваш-субдомен>')) return targetUrl;
+      return proxy.includes('url=')
+        ? `${proxy}${encodeURIComponent(targetUrl)}`
+        : `${proxy}${targetUrl}`;
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function escapeHtml(str) {
@@ -627,31 +576,23 @@
     }
 
     // =========================================================================
-    // MANGADEX LIVE API (RUSSIAN TRANSLATIONS)
+    // 1. MANGADEX API
     // =========================================================================
     function getLocalized(obj, fallback = '') {
       if (!obj) return fallback;
       return obj.ru || obj.en || obj['ja-ro'] || obj.ja || Object.values(obj)[0] || fallback;
     }
 
-    function getCoverUrl(manga) {
+    function getMdCoverUrl(manga) {
       const rel = (manga.relationships || []).find(r => r.type === 'cover_art');
       const fileName = rel?.attributes?.fileName;
       if (!fileName) return 'https://placehold.co/320x460/1f2330/9ca3af?text=MANGA';
-      return `https://uploads.mangadex.org/covers/${manga.id}/${fileName}.512.jpg`;
+      return buildProxyUrl(`https://uploads.mangadex.org/covers/${manga.id}/${fileName}.512.jpg`);
     }
 
-    function getAuthor(manga) {
+    function getMdAuthor(manga) {
       const rel = (manga.relationships || []).find(r => r.type === 'author');
       return rel?.attributes?.name || 'Неизвестный автор';
-    }
-
-    function buildProxyUrl(targetUrl) {
-      const proxy = (state.corsProxy || '').trim();
-      if (!proxy) return targetUrl;
-      return proxy.includes('url=')
-        ? `${proxy}${encodeURIComponent(targetUrl)}`
-        : `${proxy}${targetUrl}`;
     }
 
     async function searchMangaDex(query) {
@@ -678,57 +619,307 @@
         mdId: m.id,
         source: 'mangadex',
         title: getLocalized(m.attributes.title, 'Без названия'),
-        author: getAuthor(m),
-        cover: getCoverUrl(m),
+        author: getMdAuthor(m),
+        cover: getMdCoverUrl(m),
         desc: getLocalized(m.attributes.description, 'Описание отсутствует.'),
         tags: (m.attributes.tags || []).slice(0, 4).map(t => getLocalized(t.attributes?.name, '')).filter(Boolean)
       }));
     }
 
     async function fetchMangaDexChapters(mdId) {
-      const params = new URLSearchParams();
-      params.append('translatedLanguage[]', 'ru');
-      params.append('limit', '96');
-      params.append('order[chapter]', 'desc');
-      const res = await fetch(buildProxyUrl(`https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`));
-      if (!res.ok) throw new Error('Ошибка загрузки глав');
-      const json = await res.json();
+      const limit = 100;
+      let offset = 0;
+      let total = Infinity;
+      const allChapters = [];
 
-      // Deduplicate by chapter number keeping first
-      const seen = new Set();
-      const list = [];
-      for (const ch of (json.data || [])) {
+      while (offset < total && offset < 1000) {
+        const params = new URLSearchParams();
+        params.append('translatedLanguage[]', 'ru');
+        params.append('limit', String(limit));
+        params.append('offset', String(offset));
+        params.append('order[chapter]', 'desc');
+        params.append('contentRating[]', 'safe');
+        params.append('contentRating[]', 'suggestive');
+        params.append('contentRating[]', 'erotica');
+
+        const res = await fetch(buildProxyUrl(`https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`));
+        if (!res.ok) throw new Error('Ошибка загрузки глав MangaDex');
+        const json = await res.json();
+        const batch = json.data || [];
+        if (!batch.length) break;
+
+        allChapters.push(...batch);
+        total = typeof json.total === 'number' ? json.total : batch.length;
+        offset += limit;
+      }
+
+      const byNum = new Map();
+      for (const ch of allChapters) {
         const num = ch.attributes.chapter || '?';
-        if (seen.has(num) && num !== '?') continue;
-        seen.add(num);
-        list.push({
+        const item = {
           id: ch.id,
           chapter: num,
           title: ch.attributes.title || '',
           externalUrl: ch.attributes.externalUrl || null,
           source: 'mangadex'
-        });
+        };
+        if (num === '?') {
+          byNum.set(ch.id, item);
+          continue;
+        }
+        const existing = byNum.get(num);
+        if (!existing || (existing.externalUrl && !item.externalUrl)) {
+          byNum.set(num, item);
+        }
       }
-      return list;
+      return Array.from(byNum.values());
     }
 
     async function fetchMangaDexPages(chapterId) {
       const res = await fetch(buildProxyUrl(`https://api.mangadex.org/at-home/server/${chapterId}`));
-      if (!res.ok) throw new Error('Не удалось получить страницы');
+      if (!res.ok) throw new Error('Не удалось получить страницы MangaDex');
       const json = await res.json();
       const base = json.baseUrl;
       const hash = json.chapter.hash;
       const files = json.chapter.dataSaver?.length ? json.chapter.dataSaver : json.chapter.data;
       const folder = json.chapter.dataSaver?.length ? 'data-saver' : 'data';
-      return files.map(f => `${base}/${folder}/${hash}/${f}`);
+      return files.map(f => buildProxyUrl(`${base}/${folder}/${hash}/${f}`));
     }
 
-    function generateDemoPages(mangaTitle, chapterNum, count = 4) {
-      const colors = ['1b1f2e', '221b2e', '1a262c', '26201a'];
-      return Array.from({ length: count }, (_, i) => {
-        const bg = colors[i % colors.length];
-        const label = encodeURIComponent(`${mangaTitle}\nГлава ${chapterNum} • Стр. ${i + 1}`);
-        return `https://placehold.co/800x1180/${bg}/e5e7eb?text=${label}`;
+    // =========================================================================
+    // 2. MANGALIB API (api.cdnlibs.org, Site-Id: 1)
+    // =========================================================================
+    async function getMangaLibImageServer() {
+      if (mangaLibImageServerCache) return mangaLibImageServerCache;
+      try {
+        const res = await fetch(buildProxyUrl('https://api.cdnlibs.org/api/constants?fields[]=imageServers'));
+        if (res.ok) {
+          const json = await res.json();
+          const servers = json.data?.imageServers || [];
+          const main = servers.find(s => s.id === 'main' && (!s.site_ids || s.site_ids.includes(1))) || servers[0];
+          if (main?.url) {
+            mangaLibImageServerCache = main.url.replace(/\/$/, '');
+            return mangaLibImageServerCache;
+          }
+        }
+      } catch {
+        // fallback below
+      }
+      mangaLibImageServerCache = 'https://img2.imglib.info';
+      return mangaLibImageServerCache;
+    }
+
+    async function searchMangaLib(query) {
+      const params = new URLSearchParams();
+      params.append('site_id[]', '1');
+      params.append('page', '1');
+      if (query && query.trim()) params.append('q', query.trim());
+
+      const res = await fetch(buildProxyUrl(`https://api.cdnlibs.org/api/manga?${params.toString()}`));
+      if (!res.ok) throw new Error(`MangaLib HTTP ${res.status}`);
+      const json = await res.json();
+      return (json.data || []).map(m => {
+        const rawCover = m.cover?.default || m.cover?.thumbnail || '';
+        const coverUrl = rawCover.startsWith('http') ? rawCover : rawCover ? `https://cover.imglib.info${rawCover}` : '';
+        return {
+          id: `ml-${m.id}`,
+          slugUrl: m.slug_url || `${m.id}--${m.slug}`,
+          source: 'mangalib',
+          title: m.rus_name || m.name || 'Без названия',
+          author: m.type?.label || 'MangaLib',
+          cover: coverUrl ? buildProxyUrl(coverUrl) : 'https://placehold.co/320x460/1f2330/9ca3af?text=MANGALIB',
+          desc: m.summary || 'Откройте тайтл для загрузки описания и глав.',
+          tags: m.status?.label ? [m.status.label] : []
+        };
+      });
+    }
+
+    async function fetchMangaLibDetails(manga) {
+      try {
+        const res = await fetch(buildProxyUrl(`https://api.cdnlibs.org/api/manga/${manga.slugUrl}?fields[]=summary&fields[]=tags&fields[]=authors`));
+        if (res.ok) {
+          const json = await res.json();
+          const d = json.data;
+          if (d) {
+            if (d.summary) manga.desc = d.summary;
+            if (d.authors?.length) manga.author = d.authors.map(a => a.name).join(', ');
+            if (d.tags?.length) manga.tags = d.tags.slice(0, 4).map(t => t.name);
+          }
+        }
+      } catch {}
+    }
+
+    async function fetchMangaLibChapters(slugUrl) {
+      const res = await fetch(buildProxyUrl(`https://api.cdnlibs.org/api/manga/${slugUrl}/chapters`));
+      if (!res.ok) throw new Error('Ошибка загрузки глав MangaLib');
+      const json = await res.json();
+      return (json.data || []).map(ch => ({
+        id: `ml-ch-${ch.volume || 1}-${ch.number}`,
+        chapter: String(ch.number),
+        volume: String(ch.volume || 1),
+        title: ch.name || '',
+        slugUrl,
+        source: 'mangalib'
+      }));
+    }
+
+    async function fetchMangaLibPages(ch) {
+      const server = await getMangaLibImageServer();
+      const url = `https://api.cdnlibs.org/api/manga/${ch.slugUrl}/chapter?number=${encodeURIComponent(ch.chapter)}&volume=${encodeURIComponent(ch.volume)}`;
+      const res = await fetch(buildProxyUrl(url));
+      if (!res.ok) throw new Error('Не удалось получить страницы MangaLib');
+      const json = await res.json();
+      const pages = json.data?.pages || [];
+      return pages.map(p => {
+        const raw = p.url || p.image || '';
+        const full = raw.startsWith('http') ? raw : `${server}${raw.startsWith('/') ? '' : '/'}${raw}`;
+        return buildProxyUrl(full);
+      });
+    }
+
+    // =========================================================================
+    // 3. REMANGA API (api.remanga.org)
+    // =========================================================================
+    async function searchRemanga(query) {
+      const url = query && query.trim()
+        ? `https://api.remanga.org/api/search/?query=${encodeURIComponent(query.trim())}&count=16&page=1`
+        : `https://api.remanga.org/api/search/catalog/?ordering=-rating&count=16&page=1`;
+
+      const res = await fetch(buildProxyUrl(url));
+      if (!res.ok) throw new Error(`Remanga HTTP ${res.status}`);
+      const json = await res.json();
+      const items = json.content || json.data || [];
+      return items.map(m => {
+        const rawImg = m.img?.high || m.img?.mid || m.img?.low || m.cover || '';
+        const fullCover = rawImg.startsWith('http') ? rawImg : rawImg ? `https://api.remanga.org${rawImg.startsWith('/') ? '' : '/'}${rawImg}` : '';
+        return {
+          id: `rm-${m.id}`,
+          dir: m.dir || m.slug,
+          source: 'remanga',
+          title: m.rus_name || m.en_name || m.name || 'Без названия',
+          author: m.type || 'Remanga',
+          cover: fullCover ? buildProxyUrl(fullCover) : 'https://placehold.co/320x460/1f2330/9ca3af?text=REMANGA',
+          desc: m.description || 'Откройте тайтл для загрузки описания и глав.',
+          tags: (m.genres || []).slice(0, 4).map(g => g.name || g).filter(Boolean)
+        };
+      });
+    }
+
+    async function fetchRemangaChapters(manga) {
+      const infoRes = await fetch(buildProxyUrl(`https://api.remanga.org/api/titles/${manga.dir}/`));
+      if (!infoRes.ok) throw new Error('Ошибка загрузки информации Remanga');
+      const infoJson = await infoRes.json();
+      const content = infoJson.content || {};
+      if (content.description) manga.desc = content.description;
+      if (content.genres?.length) manga.tags = content.genres.slice(0, 4).map(g => g.name);
+
+      const branchId = content.branches?.[0]?.id;
+      if (!branchId) return [];
+
+      const chRes = await fetch(buildProxyUrl(`https://api.remanga.org/api/titles/chapters/?branch_id=${branchId}&ordering=-index&count=150&page=1`));
+      if (!chRes.ok) throw new Error('Ошибка загрузки глав Remanga');
+      const chJson = await chRes.json();
+      return (chJson.content || []).map(ch => ({
+        id: String(ch.id),
+        chapter: String(ch.chapter ?? ch.index ?? '?'),
+        title: ch.name || '',
+        isPaid: !!ch.is_paid && !ch.is_bought,
+        source: 'remanga'
+      }));
+    }
+
+    async function fetchRemangaPages(chapterId) {
+      const res = await fetch(buildProxyUrl(`https://api.remanga.org/api/titles/chapters/${chapterId}/`));
+      if (!res.ok) throw new Error('Не удалось получить страницы Remanga');
+      const json = await res.json();
+      const rawPages = json.content?.pages || [];
+      const flat = [];
+      for (const p of rawPages) {
+        if (Array.isArray(p)) {
+          flat.push(...p);
+        } else if (p) {
+          flat.push(p);
+        }
+      }
+      return flat.map(p => {
+        const link = typeof p === 'string' ? p : (p.link || p.url || '');
+        const full = link.startsWith('http') ? link : `https://img.remanga.org${link.startsWith('/') ? '' : '/'}${link}`;
+        return buildProxyUrl(full);
+      }).filter(Boolean);
+    }
+
+    // =========================================================================
+    // 4. READMANGA PARSER (readmanga.live HTML via Worker)
+    // =========================================================================
+    async function searchReadManga(query) {
+      const targetUrl = query && query.trim()
+        ? `https://readmanga.live/search?q=${encodeURIComponent(query.trim())}`
+        : `https://readmanga.live/list?sortType=rate`;
+
+      const res = await fetch(buildProxyUrl(targetUrl));
+      if (!res.ok) throw new Error(`ReadManga HTTP ${res.status}`);
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const tiles = doc.querySelectorAll('.tile.col-sm-6, .tiles .tile');
+
+      return Array.from(tiles).slice(0, 16).map((tile, idx) => {
+        const linkEl = tile.querySelector('h3 a, .desc h3 a, a.non-hover');
+        const imgEl = tile.querySelector('img');
+        const href = linkEl?.getAttribute('href') || '';
+        const slug = href.replace(/^https?:\/\/[^/]+/, '').replace(/^\//, '').split('/')[0];
+        const rawImg = imgEl?.getAttribute('data-original') || imgEl?.getAttribute('src') || '';
+        return {
+          id: `rdm-${slug || idx}`,
+          slug,
+          source: 'readmanga',
+          title: linkEl?.textContent?.trim() || 'Без названия',
+          author: tile.querySelector('.person-link')?.textContent?.trim() || 'ReadManga',
+          cover: rawImg ? buildProxyUrl(rawImg) : 'https://placehold.co/320x460/1f2330/9ca3af?text=READMANGA',
+          desc: tile.querySelector('.manga-description')?.textContent?.trim() || 'Откройте тайтл для загрузки глав.',
+          tags: []
+        };
+      }).filter(m => m.slug);
+    }
+
+    async function fetchReadMangaChapters(manga) {
+      const res = await fetch(buildProxyUrl(`https://readmanga.live/${manga.slug}`));
+      if (!res.ok) throw new Error('Ошибка загрузки ReadManga');
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+
+      const descEl = doc.querySelector('.manga-description');
+      if (descEl) manga.desc = descEl.textContent.trim();
+
+      const links = doc.querySelectorAll('table.table a[href*="/vol"], .chapters a[href*="/vol"]');
+      return Array.from(links).map((a, idx) => {
+        const href = a.getAttribute('href') || '';
+        const fullUrl = href.startsWith('http') ? href : `https://readmanga.live${href.startsWith('/') ? '' : '/'}${href}`;
+        const text = a.textContent.trim().replace(/\s+/g, ' ');
+        const match = href.match(/vol\d+\/([\d.]+)/i);
+        return {
+          id: `rdm-ch-${idx}-${match ? match[1] : idx}`,
+          chapter: match ? match[1] : String(idx + 1),
+          title: text,
+          chapterUrl: fullUrl,
+          source: 'readmanga'
+        };
+      });
+    }
+
+    async function fetchReadMangaPages(ch) {
+      const res = await fetch(buildProxyUrl(`${ch.chapterUrl}?mtr=1`));
+      if (!res.ok) throw new Error('Не удалось получить главу ReadManga');
+      const html = await res.text();
+      const match = html.match(/rm_h\.readerInit\s*\([^[]*(\[\[[\s\S]*?\]\])\s*,/);
+      if (!match) throw new Error('Не найден массив страниц ReadManga');
+
+      const raw = match[1].replace(/'/g, '"');
+      const arr = JSON.parse(raw);
+      return arr.map(item => {
+        const part0 = item[0] || '';
+        const part2 = item[2] || '';
+        const url = `${part0}${part2}`.startsWith('http') ? `${part0}${part2}` : `https:${part0}${part2}`;
+        return buildProxyUrl(url);
       });
     }
 
@@ -745,7 +936,7 @@
         const active = s.id === state.activeSource;
         return `
           <button data-src="${s.id}" class="src-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition active:scale-95 ${active ? 'accent-bg border-transparent shadow-md shadow-violet-600/20' : 'surface border-theme text-muted'}">
-            ${s.live ? '● ' : ''}${escapeHtml(s.name)}
+            ● ${escapeHtml(s.name)}
           </button>
         `;
       }).join('');
@@ -791,11 +982,7 @@
       const grid = document.getElementById('search-results');
       document.getElementById('results-count').textContent = `${items.length} тайтлов`;
       if (!items.length) {
-        grid.innerHTML = `
-          <div class="col-span-2 py-12 text-center text-muted text-sm">
-            Ничего не найдено. Попробуйте другое название.
-          </div>
-        `;
+        grid.innerHTML = `<div class="col-span-2 py-12 text-center text-muted text-sm">Ничего не найдено. Попробуйте другое название или источник.</div>`;
         return;
       }
       grid.innerHTML = items.map(m => {
@@ -809,7 +996,7 @@
         return `
           <article data-id="${escapeHtml(m.id)}" class="manga-card animate-fade-up rounded-2xl overflow-hidden surface border border-theme flex flex-col cursor-pointer active:scale-[0.98] transition">
             <div class="relative aspect-[2/3] bg-black/30 overflow-hidden">
-              <img src="${escapeHtml(m.cover)}" alt="${escapeHtml(m.title)}" loading="lazy"
+              <img src="${escapeHtml(m.cover)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"
                 onerror="this.src='https://placehold.co/320x460/1f2330/9ca3af?text=NO+COVER'"
                 class="w-full h-full object-cover" />
               ${statusBadge ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white ${statusBadge.cls} shadow">${statusBadge.label}</span>` : ''}
@@ -838,27 +1025,23 @@
       renderSkeletons();
       setSearchNotice('');
 
-      if (state.activeSource === 'mangadex') {
-        try {
-          const items = await searchMangaDex(q);
-          renderMangaGrid(items);
-          return;
-        } catch (err) {
-          setSearchNotice('Не удалось подключиться к MangaDex API. Показан локальный демо-каталог.', 'warn');
-        }
-      } else {
-        const srcName = (SOURCES.find(s => s.id === state.activeSource) || {}).name || state.activeSource;
-        if (!state.corsProxy) {
-          setSearchNotice(`Источник ${srcName} защищён CORS. Добавьте CORS-прокси в Настройках или используйте MangaDex RU (работает напрямую). Показан демо-каталог.`, 'warn');
-        } else {
-          setSearchNotice(`Прокси настроен для ${srcName}, но прямой парсер HTML зависит от структуры сайта. Ниже показаны подходящие тайтлы из демо-каталога.`, 'info');
-        }
+      if (!state.corsProxy || state.corsProxy.includes('<ваш-субдомен>')) {
+        setSearchNotice('Укажите URL вашего Cloudflare Worker в Настройках (заканчивается на ?url=), чтобы загружать тайтлы и обложки.', 'warn');
       }
 
-      const filtered = DEMO_CATALOG.filter(m =>
-        !q || m.title.toLowerCase().includes(q.toLowerCase()) || m.author.toLowerCase().includes(q.toLowerCase())
-      );
-      renderMangaGrid(filtered.length ? filtered : DEMO_CATALOG);
+      try {
+        let items = [];
+        if (state.activeSource === 'mangadex') items = await searchMangaDex(q);
+        else if (state.activeSource === 'mangalib') items = await searchMangaLib(q);
+        else if (state.activeSource === 'remanga') items = await searchRemanga(q);
+        else if (state.activeSource === 'readmanga') items = await searchReadManga(q);
+        renderMangaGrid(items);
+        return;
+      } catch (err) {
+        const srcName = (SOURCES.find(s => s.id === state.activeSource) || {}).name || state.activeSource;
+        setSearchNotice(`Не удалось загрузить ${srcName}: ${err.message}. Проверьте CORS-прокси в Настройках.`, 'warn');
+        renderMangaGrid(DEMO_CATALOG);
+      }
     }
 
     // =========================================================================
@@ -967,7 +1150,7 @@
       document.getElementById('detail-cover').src = manga.cover;
       document.getElementById('detail-title').textContent = manga.title;
       document.getElementById('detail-author').textContent = manga.author || 'Неизвестный автор';
-      document.getElementById('detail-source-badge').textContent = manga.source === 'mangadex' ? 'MangaDex RU' : manga.source.toUpperCase();
+      document.getElementById('detail-source-badge').textContent = (SOURCES.find(s => s.id === manga.source) || {}).name || manga.source.toUpperCase();
       document.getElementById('detail-tags').innerHTML = (manga.tags || []).slice(0, 4).map(t =>
         `<span class="px-2 py-0.5 rounded-md surface-2 border border-theme text-[10px] font-medium">${escapeHtml(t)}</span>`
       ).join('');
@@ -982,17 +1165,26 @@
       chListEl.innerHTML = `<div class="py-6 text-center text-xs text-muted">Загрузка глав...</div>`;
       document.getElementById('detail-chapters-count').textContent = '';
 
-      if (manga.source === 'mangadex' && manga.mdId) {
-        try {
+      try {
+        if (manga.source === 'mangadex' && manga.mdId) {
           currentChapters = await fetchMangaDexChapters(manga.mdId);
-        } catch (e) {
-          currentChapters = [];
+        } else if (manga.source === 'mangalib' && manga.slugUrl) {
+          await fetchMangaLibDetails(manga);
+          descEl.textContent = manga.desc || '';
+          document.getElementById('detail-author').textContent = manga.author || 'MangaLib';
+          currentChapters = await fetchMangaLibChapters(manga.slugUrl);
+        } else if (manga.source === 'remanga' && manga.dir) {
+          currentChapters = await fetchRemangaChapters(manga);
+          descEl.textContent = manga.desc || '';
+        } else if (manga.source === 'readmanga' && manga.slug) {
+          currentChapters = await fetchReadMangaChapters(manga);
+          descEl.textContent = manga.desc || '';
+        } else {
+          currentChapters = (manga.demoChapters || []).map(c => ({ ...c, source: 'demo' }));
         }
-      } else {
-        currentChapters = (manga.demoChapters || [
-          { id: 'c1', chapter: '1', title: 'Начало истории', pages: 4 },
-          { id: 'c2', chapter: '2', title: 'Новый вызов', pages: 4 }
-        ]).map(c => ({ ...c, source: 'demo' }));
+      } catch (e) {
+        currentChapters = [];
+        showToast(`Ошибка глав: ${e.message}`);
       }
       renderChaptersList();
     }
@@ -1003,7 +1195,7 @@
       document.getElementById('btn-sort-chapters').textContent = chaptersSortDesc ? 'Сначала новые' : 'Сначала старые';
 
       if (!currentChapters.length) {
-        chListEl.innerHTML = `<div class="py-6 text-center text-xs text-muted">Русские главы для этого тайтла не найдены.</div>`;
+        chListEl.innerHTML = `<div class="py-6 text-center text-xs text-muted">Главы не найдены или источник заблокировал запрос.</div>`;
         return;
       }
 
@@ -1012,16 +1204,18 @@
         const nb = parseFloat(b.chapter) || 0;
         return chaptersSortDesc ? nb - na : na - nb;
       });
+      currentChapters = sorted;
 
       const readSet = new Set(state.library[currentManga?.id]?.readChapters || []);
 
       chListEl.innerHTML = sorted.map((ch, idx) => {
         const isRead = readSet.has(ch.id);
         return `
-          <button data-ch-id="${escapeHtml(ch.id)}" class="chapter-row w-full text-left px-3 py-2.5 rounded-xl border border-theme flex items-center justify-between gap-2 active:scale-[0.99] transition ${isRead ? 'surface-2 opacity-65' : 'surface'}">
+          <button data-idx="${idx}" class="chapter-row w-full text-left px-3 py-2.5 rounded-xl border border-theme flex items-center justify-between gap-2 active:scale-[0.99] transition ${isRead ? 'surface-2 opacity-65' : 'surface'}">
             <div class="min-w-0">
               <p class="text-xs font-semibold truncate">Глава ${escapeHtml(ch.chapter)}${ch.title ? ` — ${escapeHtml(ch.title)}` : ''}</p>
               ${ch.externalUrl ? `<p class="text-[10px] text-amber-400">Внешняя ссылка</p>` : ''}
+              ${ch.isPaid ? `<p class="text-[10px] text-rose-400">Платная глава</p>` : ''}
             </div>
             <span class="text-[10px] font-semibold flex-shrink-0 ${isRead ? 'text-emerald-400' : 'text-violet-400'}">
               ${isRead ? '✓ Прочитано' : 'Читать'}
@@ -1031,11 +1225,7 @@
       }).join('');
 
       chListEl.querySelectorAll('.chapter-row').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chId = btn.dataset.chId;
-          const idx = currentChapters.findIndex(c => c.id === chId);
-          if (idx >= 0) openReader(idx);
-        });
+        btn.addEventListener('click', () => openReader(Number(btn.dataset.idx)));
       });
     }
 
@@ -1058,8 +1248,17 @@
     }
 
     // =========================================================================
-    // FULL-SCREEN READER
+    // FULL-SCREEN READER + PRELOAD
     // =========================================================================
+    function preloadPages(pages, startIndex = 0, count = 8) {
+      const end = Math.min(pages.length, startIndex + count);
+      for (let i = startIndex; i < end; i++) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = pages[i];
+      }
+    }
+
     function applyReaderVisuals() {
       document.getElementById('reader-dim-layer').style.opacity = (state.reader.dim / 100).toFixed(2);
       document.getElementById('reader-dim-val').textContent = `${state.reader.dim}%`;
@@ -1101,7 +1300,7 @@
       if (state.reader.mode === 'vertical') {
         container.style.gap = `${state.reader.gap}px`;
         container.innerHTML = pages.map((src, i) => `
-          <img src="${escapeHtml(src)}" alt="Стр. ${i + 1}" loading="lazy"
+          <img src="${escapeHtml(src)}" alt="Стр. ${i + 1}" loading="eager" decoding="async"
             class="${widthCls} h-auto block select-none bg-zinc-900"
             onerror="this.src='https://placehold.co/800x1100/18181b/a1a1aa?text=Ошибка+загрузки+стр.+${i + 1}'" />
         `).join('');
@@ -1111,11 +1310,12 @@
         const src = pages[readerState.currentPage] || pages[0];
         container.innerHTML = `
           <div class="w-full min-h-dvh flex items-center justify-center relative">
-            <img src="${escapeHtml(src)}" alt="Стр. ${readerState.currentPage + 1}"
+            <img src="${escapeHtml(src)}" alt="Стр. ${readerState.currentPage + 1}" decoding="async"
               class="${widthCls} max-h-dvh object-contain select-none" />
           </div>
         `;
         document.getElementById('reader-progress-text').textContent = `${readerState.currentPage + 1} / ${pages.length}`;
+        preloadPages(pages, readerState.currentPage + 1, 5);
       }
     }
 
@@ -1125,6 +1325,10 @@
 
       if (ch.externalUrl) {
         window.open(ch.externalUrl, '_blank', 'noopener');
+        return;
+      }
+      if (ch.isPaid) {
+        showToast('Эта глава платная на Remanga');
         return;
       }
 
@@ -1137,11 +1341,9 @@
       toggleReaderBars(true);
       applyReaderVisuals();
 
-      // Update prev/next buttons
-      document.getElementById('btn-prev-chapter').disabled = chapterIndex >= currentChapters.length - 1;
-      document.getElementById('btn-next-chapter').disabled = chapterIndex <= 0;
+      document.getElementById('btn-prev-chapter').disabled = chaptersSortDesc ? chapterIndex >= currentChapters.length - 1 : chapterIndex <= 0;
+      document.getElementById('btn-next-chapter').disabled = chaptersSortDesc ? chapterIndex <= 0 : chapterIndex >= currentChapters.length - 1;
 
-      // Save progress
       if (state.reader.autoSave) {
         if (!state.library[currentManga.id]) {
           state.library[currentManga.id] = {
@@ -1156,7 +1358,8 @@
         entry.lastChapterId = ch.id;
         entry.lastChapterNum = ch.chapter;
         entry.updatedAt = Date.now();
-        if (state.reader.autoComplete && chapterIndex === 0 && currentChapters.length > 1) {
+        const isLast = chaptersSortDesc ? chapterIndex === 0 : chapterIndex === currentChapters.length - 1;
+        if (state.reader.autoComplete && isLast && currentChapters.length > 1) {
           entry.status = 'completed';
           showToast('Последняя глава — статус «Прочитано»');
         }
@@ -1166,18 +1369,19 @@
       }
 
       try {
-        if (ch.source === 'mangadex') {
-          readerState.pages = await fetchMangaDexPages(ch.id);
-        } else {
-          readerState.pages = generateDemoPages(currentManga.title, ch.chapter, ch.pages || 4);
-        }
+        if (ch.source === 'mangadex') readerState.pages = await fetchMangaDexPages(ch.id);
+        else if (ch.source === 'mangalib') readerState.pages = await fetchMangaLibPages(ch);
+        else if (ch.source === 'remanga') readerState.pages = await fetchRemangaPages(ch.id);
+        else if (ch.source === 'readmanga') readerState.pages = await fetchReadMangaPages(ch);
+        else readerState.pages = [];
       } catch (e) {
-        readerState.pages = generateDemoPages(currentManga.title, ch.chapter, 4);
-        showToast('Показаны демо-страницы');
+        readerState.pages = [];
+        showToast(`Ошибка страниц: ${e.message}`);
       }
 
       document.getElementById('reader-scroll-area').scrollTop = 0;
       renderReaderPages();
+      preloadPages(readerState.pages, 0, readerState.pages.length);
     }
 
     // =========================================================================
@@ -1197,7 +1401,7 @@
           <div class="flex items-center justify-between p-2.5 rounded-xl surface-2 border border-theme">
             <div class="min-w-0 pr-2">
               <p class="text-xs font-semibold flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full ${s.live ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 ${escapeHtml(s.name)}
               </p>
               <p class="text-[11px] text-muted truncate">${escapeHtml(s.desc)}</p>
@@ -1229,18 +1433,15 @@
     // EVENT BINDINGS
     // =========================================================================
     function bindEvents() {
-      // Bottom nav
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
-
       document.getElementById('btn-quick-source').addEventListener('click', () => switchTab('settings'));
 
-      // Search input (debounced live)
       const searchInput = document.getElementById('search-input');
       searchInput.addEventListener('input', () => {
         clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => performSearch(searchInput.value), 420);
+        searchTimer = setTimeout(() => performSearch(searchInput.value), 450);
       });
       searchInput.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
@@ -1259,7 +1460,6 @@
         });
       });
 
-      // Library collection tabs
       document.querySelectorAll('.col-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           currentLibFilter = btn.dataset.col;
@@ -1267,7 +1467,6 @@
         });
       });
 
-      // Details modal
       document.getElementById('btn-close-details').addEventListener('click', () => {
         document.getElementById('details-modal').classList.add('hidden');
       });
@@ -1289,8 +1488,8 @@
       });
       document.getElementById('btn-toggle-desc').addEventListener('click', e => {
         const desc = document.getElementById('detail-desc');
-        const expanded = desc.classList.toggle('line-clamp-3');
-        e.target.textContent = expanded ? 'Показать полностью' : 'Свернуть';
+        const collapsed = desc.classList.toggle('line-clamp-3');
+        e.target.textContent = collapsed ? 'Показать полностью' : 'Свернуть';
       });
       document.getElementById('btn-sort-chapters').addEventListener('click', () => {
         chaptersSortDesc = !chaptersSortDesc;
@@ -1299,11 +1498,10 @@
       document.getElementById('btn-read-primary').addEventListener('click', () => {
         if (!currentChapters.length) return showToast('Нет доступных глав');
         const lastId = state.library[currentManga?.id]?.lastChapterId;
-        const foundIdx = lastId ? currentChapters.findIndex(c => c.id === lastId) : currentChapters.length - 1;
-        openReader(foundIdx >= 0 ? foundIdx : currentChapters.length - 1);
+        const foundIdx = lastId ? currentChapters.findIndex(c => c.id === lastId) : (chaptersSortDesc ? currentChapters.length - 1 : 0);
+        openReader(foundIdx >= 0 ? foundIdx : (chaptersSortDesc ? currentChapters.length - 1 : 0));
       });
 
-      // Reader events
       document.getElementById('btn-close-reader').addEventListener('click', () => {
         document.getElementById('reader-overlay').classList.add('hidden');
       });
@@ -1335,10 +1533,12 @@
         toggleReaderBars();
       });
       document.getElementById('btn-prev-chapter').addEventListener('click', () => {
-        if (readerState.chapterIndex < currentChapters.length - 1) openReader(readerState.chapterIndex + 1);
+        const nextIdx = chaptersSortDesc ? readerState.chapterIndex + 1 : readerState.chapterIndex - 1;
+        if (nextIdx >= 0 && nextIdx < currentChapters.length) openReader(nextIdx);
       });
       document.getElementById('btn-next-chapter').addEventListener('click', () => {
-        if (readerState.chapterIndex > 0) openReader(readerState.chapterIndex - 1);
+        const nextIdx = chaptersSortDesc ? readerState.chapterIndex - 1 : readerState.chapterIndex + 1;
+        if (nextIdx >= 0 && nextIdx < currentChapters.length) openReader(nextIdx);
       });
       document.querySelectorAll('.rmode-btn').forEach(b => {
         b.addEventListener('click', () => {
@@ -1368,12 +1568,12 @@
         saveState();
       });
 
-      // Settings events
       document.querySelectorAll('.theme-btn').forEach(btn => {
         btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
       });
       document.getElementById('cors-proxy-input').addEventListener('change', e => {
         state.corsProxy = e.target.value.trim();
+        mangaLibImageServerCache = null;
         saveState();
         showToast('CORS-прокси сохранён');
       });
@@ -1427,7 +1627,6 @@
       });
     }
 
-    // INIT
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme(state.theme);
       renderSourcePills();

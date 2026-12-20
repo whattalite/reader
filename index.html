@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>МангаРидер — Чтение манги на русском</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-app: #0d0f14;
+      --bg-surface: #161922;
+      --bg-surface-2: #1f2330;
+      --bg-elevated: #252a3a;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-soft: rgba(124, 58, 237, 0.16);
+      --nav-bg: rgba(16, 19, 27, 0.92);
+    }
+    body.theme-light {
+      --bg-app: #f4f5f8;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #eef0f5;
+      --bg-elevated: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-color: rgba(17, 24, 39, 0.09);
+      --accent: #6d28d9;
+      --accent-hover: #5b21b6;
+      --accent-soft: rgba(109, 40, 217, 0.1);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+    body.theme-sepia {
+      --bg-app: #efe6d5;
+      --bg-surface: #f7f0e2;
+      --bg-surface-2: #e7dcc7;
+      --bg-elevated: #dccfb6;
+      --text-main: #3b2f21;
+      --text-muted: #76634d;
+      --border-color: rgba(59, 47, 33, 0.12);
+      --accent: #9a5b25;
+      --accent-hover: #7f491b;
+      --accent-soft: rgba(154, 91, 37, 0.14);
+      --nav-bg: rgba(247, 240, 226, 0.94);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07080b;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    body.theme-light { background: #dfe3ea; }
+    body.theme-sepia { background: #d5c7ad; }
+
+    /* Mobile-first native frame on desktop */
+    .app-shell {
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100dvh;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    @media (min-width: 640px) {
+      .app-shell {
+        max-width: 430px;
+        min-height: calc(100dvh - 24px);
+        height: calc(100dvh - 24px);
+        margin: 12px auto;
+        border-radius: 34px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+        overflow: hidden;
+      }
+    }
+
+    .surface { background: var(--bg-surface); border-color: var(--border-color); }
+    .surface-2 { background: var(--bg-surface-2); border-color: var(--border-color); }
+    .text-muted { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-color); }
+    .accent-bg { background: var(--accent); color: #fff; }
+    .accent-bg:hover { background: var(--accent-hover); }
+    .accent-soft { background: var(--accent-soft); color: var(--accent); }
+    .nav-blur { background: var(--nav-bg); backdrop-filter: blur(16px); border-color: var(--border-color); }
+
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.22s ease-out both; }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-slide-up { animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 nav-blur border-b px-4 pt-3 pb-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl accent-bg flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-[15px] font-bold leading-tight tracking-tight">МангаРидер</h1>
+          <p id="header-subtitle" class="text-[11px] text-muted leading-tight">Поиск • Русский перевод</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-quick-source" class="px-2.5 py-1.5 rounded-xl surface-2 text-[11px] font-medium flex items-center gap-1.5 border border-theme active:scale-95 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="active-source-badge">MangaDex RU</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+      <!-- TAB: SEARCH -->
+      <section id="tab-search" class="px-4 pt-3 pb-4 space-y-4">
+        <!-- Search Input -->
+        <div class="relative">
+          <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-muted">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </div>
+          <input id="search-input" type="search" enterkeyhint="search" autocomplete="off"
+            placeholder="Название манги (например, Берсерк, Наруто)..."
+            class="w-full pl-10 pr-10 py-3 rounded-2xl surface border border-theme text-[14px] focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition" />
+          <button id="btn-clear-search" class="hidden absolute inset-y-0 right-3 flex items-center text-muted hover:text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Source Filter Pills -->
+        <div id="search-source-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Quick Suggestions -->
+        <div id="quick-tags" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button data-q="Берсерк" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Берсерк</button>
+          <button data-q="Naruto" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Наруто</button>
+          <button data-q="Chainsaw Man" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Человек-бензопила</button>
+          <button data-q="One Piece" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Ван-Пис</button>
+          <button data-q="Solo Leveling" class="quick-q px-3 py-1.5 rounded-full surface-2 text-xs font-medium border border-theme whitespace-nowrap active:scale-95 transition">Поднятие уровня</button>
+        </div>
+
+        <!-- Status Notice -->
+        <div id="search-notice" class="hidden rounded-2xl p-3 surface border border-theme text-xs flex items-start gap-2.5"></div>
+
+        <!-- Search Results Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 id="results-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Популярное на русском</h2>
+            <span id="results-count" class="text-[11px] text-muted"></span>
+          </div>
+          <div id="search-results" class="grid grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB: LIBRARY -->
+      <section id="tab-library" class="hidden px-4 pt-3 pb-4 space-y-4">
+        <!-- Collection Filter Tabs -->
+        <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl surface border border-theme">
+          <button data-col="reading" class="col-tab py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <span>Читаю</span>
+            <span id="count-reading" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/15">0</span>
+          </button>
+          <button data-col="plan" class="col-tab py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <span>Буду читать</span>
+            <span id="count-plan" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/10">0</span>
+          </button>
+          <button data-col="completed" class="col-tab py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <span>Прочитано</span>
+            <span id="count-completed" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/10">0</span>
+          </button>
+        </div>
+
+        <div id="library-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section id="tab-settings" class="hidden px-4 pt-3 pb-6 space-y-4">
+        <!-- Theme -->
+        <div class="surface border border-theme rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <h3 class="text-sm font-semibold">Тема оформления</h3>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-theme="dark" class="theme-btn py-2.5 rounded-xl text-xs font-semibold border border-theme transition">Тёмная</button>
+            <button data-theme="light" class="theme-btn py-2.5 rounded-xl text-xs font-semibold border border-theme transition">Светлая</button>
+            <button data-theme="sepia" class="theme-btn py-2.5 rounded-xl text-xs font-semibold border border-theme transition">Сепия</button>
+          </div>
+        </div>
+
+        <!-- Sources Manager -->
+        <div class="surface border border-theme rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <h3 class="text-sm font-semibold">Источники парсинга</h3>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full accent-soft font-medium">Live RU</span>
+          </div>
+          <div id="settings-sources" class="space-y-2"></div>
+
+          <div class="pt-2 border-t border-theme space-y-1.5">
+            <label for="cors-proxy-input" class="block text-xs font-medium text-muted">CORS-прокси URL (необязательно)</label>
+            <input id="cors-proxy-input" type="url" placeholder="https://corsproxy.io/?"
+              class="w-full px-3 py-2 rounded-xl surface-2 border border-theme text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/50" />
+            <p class="text-[11px] text-muted leading-relaxed">
+              MangaDex работает напрямую без прокси. Для парсинга MangaLib, ReadManga и Remanga браузеру может понадобиться ваш CORS-прокси.
+            </p>
+          </div>
+        </div>
+
+        <!-- Reader Defaults -->
+        <div class="surface border border-theme rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <h3 class="text-sm font-semibold">Настройки читалки</h3>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-medium">Режим по умолчанию</p>
+              <p class="text-[11px] text-muted">Лента (вебтун) или постранично</p>
+            </div>
+            <select id="setting-default-mode" class="px-2.5 py-1.5 rounded-xl surface-2 border border-theme text-xs font-medium">
+              <option value="vertical">Лента</option>
+              <option value="horizontal">Постранично</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-theme">
+            <div>
+              <p class="text-xs font-medium">Авто-статус «Прочитано»</p>
+              <p class="text-[11px] text-muted">На последней главе манги</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="setting-auto-complete" type="checkbox" class="sr-only peer" />
+              <div class="w-10 h-5.5 bg-gray-600/50 peer-focus:outline-none rounded-full peer peer-checked:bg-violet-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:after:translate-x-[18px]"></div>
+            </label>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-theme">
+            <div>
+              <p class="text-xs font-medium">Автосохранение прогресса</p>
+              <p class="text-[11px] text-muted">Запоминать прочитанные главы</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="setting-auto-save" type="checkbox" class="sr-only peer" />
+              <div class="w-10 h-5.5 bg-gray-600/50 peer-focus:outline-none rounded-full peer peer-checked:bg-violet-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:after:translate-x-[18px]"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Backup / Clear -->
+        <div class="surface border border-theme rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-sm font-semibold mb-1">Данные и резервная копия</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-export" class="py-2.5 rounded-xl surface-2 border border-theme text-xs font-semibold active:scale-95 transition">Экспорт JSON</button>
+            <label class="py-2.5 rounded-xl surface-2 border border-theme text-xs font-semibold text-center cursor-pointer active:scale-95 transition">
+              Импорт JSON
+              <input id="input-import" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+          <button id="btn-clear-library" class="w-full py-2.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/25 text-xs font-semibold active:scale-95 transition">
+            Очистить библиотеку
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="sticky bottom-0 z-20 nav-blur border-t px-4 py-2 flex items-center justify-around">
+      <button data-tab="search" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="text-[11px] font-medium">Поиск</span>
+      </button>
+      <button data-tab="library" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition relative">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span class="text-[11px] font-medium">Библиотека</span>
+      </button>
+      <button data-tab="settings" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="text-[11px] font-medium">Настройки</span>
+      </button>
+    </nav>
+
+    <!-- MANGA DETAILS MODAL -->
+    <div id="details-modal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm">
+      <div class="w-full sm:max-w-[430px] h-[92dvh] sm:h-[90dvh] rounded-t-3xl sm:rounded-3xl surface border border-theme flex flex-col overflow-hidden animate-slide-up">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-4 py-3 border-b border-theme">
+          <span id="detail-source-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold accent-soft">MangaDex RU</span>
+          <button id="btn-close-details" class="w-8 h-8 rounded-full surface-2 flex items-center justify-center border border-theme active:scale-90 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
+          <div class="flex gap-3.5">
+            <img id="detail-cover" src="" alt="" class="w-28 h-40 object-cover rounded-2xl shadow-lg bg-black/30 flex-shrink-0" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <h2 id="detail-title" class="text-base font-bold leading-snug line-clamp-2"></h2>
+                <p id="detail-author" class="text-xs text-muted mt-1 truncate"></p>
+                <div id="detail-tags" class="flex flex-wrap gap-1 mt-2"></div>
+              </div>
+              <button id="btn-read-primary" class="mt-3 w-full py-2.5 rounded-xl accent-bg text-xs font-semibold shadow-lg shadow-violet-600/25 active:scale-95 transition">
+                Читать
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Selector -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Статус в коллекции</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-status="reading" class="status-btn py-2 rounded-xl text-xs font-semibold border border-theme surface-2 transition">Читаю</button>
+              <button data-status="plan" class="status-btn py-2 rounded-xl text-xs font-semibold border border-theme surface-2 transition">Буду читать</button>
+              <button data-status="completed" class="status-btn py-2 rounded-xl text-xs font-semibold border border-theme surface-2 transition">Прочитано</button>
+            </div>
+            <button id="btn-remove-status" class="hidden w-full py-1.5 text-[11px] text-rose-400 font-medium">Убрать из коллекции</button>
+          </div>
+
+          <!-- Description -->
+          <div class="surface-2 rounded-2xl p-3 border border-theme">
+            <p id="detail-desc" class="text-xs leading-relaxed text-muted line-clamp-3"></p>
+            <button id="btn-toggle-desc" class="text-[11px] font-semibold text-violet-400 mt-1">Показать полностью</button>
+          </div>
+
+          <!-- Chapters List -->
+          <div class="space-y-2 pb-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-muted">Главы <span id="detail-chapters-count"></span></h3>
+              <button id="btn-sort-chapters" class="px-2.5 py-1 rounded-lg surface-2 border border-theme text-[11px] font-medium">Сначала новые</button>
+            </div>
+            <div id="detail-chapters-list" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL-SCREEN READER OVERLAY -->
+    <div id="reader-overlay" class="hidden fixed inset-0 z-50 bg-black flex flex-col">
+      <!-- Dimming layer -->
+      <div id="reader-dim-layer" class="pointer-events-none fixed inset-0 z-10 bg-black transition-opacity" style="opacity: 0;"></div>
+
+      <!-- Top Reader Bar -->
+      <div id="reader-top-bar" class="fixed top-0 inset-x-0 z-30 bg-black/85 backdrop-blur-md border-b border-white/10 px-3 py-2.5 flex items-center justify-between transition-transform duration-200">
+        <button id="btn-close-reader" class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center active:scale-90 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="flex-1 min-w-0 px-3 text-center">
+          <p id="reader-manga-title" class="text-xs font-semibold text-white truncate"></p>
+          <p id="reader-chapter-title" class="text-[11px] text-gray-300 truncate"></p>
+        </div>
+        <button id="btn-toggle-reader-settings" class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center active:scale-90 transition">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+
+      <!-- Reader Pages Container -->
+      <div id="reader-scroll-area" class="flex-1 overflow-y-auto no-scrollbar bg-black flex flex-col items-center">
+        <div id="reader-pages" class="w-full flex flex-col items-center min-h-dvh justify-center"></div>
+      </div>
+
+      <!-- Reader Quick Settings Panel -->
+      <div id="reader-settings-panel" class="hidden fixed bottom-20 left-3 right-3 sm:left-auto sm:right-auto sm:w-[400px] sm:self-center z-40 rounded-2xl bg-[#161922]/95 backdrop-blur-xl border border-white/15 p-4 space-y-3 text-white shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold">Настройки чтения</span>
+          <button id="btn-close-rsettings" class="text-xs text-gray-400">Закрыть</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-rmode="vertical" class="rmode-btn py-2 rounded-xl text-xs font-semibold border border-white/15">Лента (скролл)</button>
+          <button data-rmode="horizontal" class="rmode-btn py-2 rounded-xl text-xs font-semibold border border-white/15">Постранично</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-rwidth="auto" class="rwidth-btn py-1.5 rounded-xl text-[11px] font-medium border border-white/15">Авто</button>
+          <button data-rwidth="full" class="rwidth-btn py-1.5 rounded-xl text-[11px] font-medium border border-white/15">100%</button>
+          <button data-rwidth="narrow" class="rwidth-btn py-1.5 rounded-xl text-[11px] font-medium border border-white/15">Узко</button>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] text-gray-300">
+            <span>Затемнение экрана</span>
+            <span id="reader-dim-val">0%</span>
+          </div>
+          <input id="reader-dim-range" type="range" min="0" max="60" value="0" class="w-full accent-violet-500" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] text-gray-300">
+            <span>Отступ между страницами</span>
+            <span id="reader-gap-val">0 px</span>
+          </div>
+          <input id="reader-gap-range" type="range" min="0" max="24" value="0" class="w-full accent-violet-500" />
+        </div>
+      </div>
+
+      <!-- Bottom Reader Bar -->
+      <div id="reader-bottom-bar" class="fixed bottom-0 inset-x-0 z-30 bg-black/85 backdrop-blur-md border-t border-white/10 px-4 py-3 flex items-center justify-between gap-3 transition-transform duration-200">
+        <button id="btn-prev-chapter" class="px-3.5 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold disabled:opacity-35 active:scale-95 transition">← Пред.</button>
+        <div class="text-center flex-1">
+          <span id="reader-progress-text" class="text-xs font-semibold text-white">1 / 1</span>
+        </div>
+        <button id="btn-next-chapter" class="px-3.5 py-2 rounded-xl accent-bg text-xs font-semibold disabled:opacity-35 active:scale-95 transition">След. →</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-zinc-900/95 text-white text-xs font-medium shadow-xl border border-white/10 whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & DEFAULT DATA
+    // =========================================================================
+    const STORAGE_KEY = 'mangareader_ru_v1';
+
+    const SOURCES = [
+      { id: 'mangadex', name: 'MangaDex RU', desc: 'Официальный API, работает напрямую', live: true },
+      { id: 'mangalib', name: 'MangaLib', desc: 'Популярный RU-каталог (нужен CORS-прокси)', live: false },
+      { id: 'readmanga', name: 'ReadManga', desc: 'Классический RU-архив (нужен CORS-прокси)', live: false },
+      { id: 'remanga', name: 'Remanga', desc: 'Манхва и манга на русском (нужен CORS-прокси)', live: false }
+    ];
+
+    const DEMO_CATALOG = [
+      {
+        id: 'demo-berserk',
+        source: 'mangadex',
+        title: 'Берсерк',
+        author: 'Кэнтаро Миура',
+        cover: 'https://placehold.co/320x460/1f1b2e/c4b5fd?text=%D0%91%D0%95%D0%A0%D0%A1%D0%95%D0%A0%D0%9A',
+        desc: 'Гатс — одинокий наёмник, известный как Чёрный Мечник. Сражаясь с демонами и собственной судьбой, он идёт путём мести в мрачном мире фэнтези.',
+        tags: ['Фэнтези', 'Экшен', 'Драма', 'Сэйнэн'],
+        demoChapters: [
+          { id: 'd1', chapter: '1', title: 'Чёрный Мечник', pages: 4 },
+          { id: 'd2', chapter: '2', title: 'Клеймо', pages: 4 },
+          { id: 'd3', chapter: '3', title: 'Стражи желаний', pages: 4 }
+        ]
+      },
+      {
+        id: 'demo-naruto',
+        source: 'mangalib',
+        title: 'Наруто',
+        author: 'Масаси Кисимото',
+        cover: 'https://placehold.co/320x460/2b1e16/fdba74?text=%D0%9D%D0%90%D0%A0%D0%A3%D0%A2%D0%9E',
+        desc: 'Юный ниндзя Наруто Удзумаки мечтает стать Хокаге и заслужить признание всей деревни, преодолевая тяжёлые испытания вместе с командой №7.',
+        tags: ['Сёнэн', 'Приключения', 'Боевые искусства'],
+        demoChapters: [
+          { id: 'n1', chapter: '1', title: 'Удзумаки Наруто!', pages: 4 },
+          { id: 'n2', chapter: '2', title: 'Конохамару!', pages: 4 }
+        ]
+      },
+      {
+        id: 'demo-solo',
+        source: 'remanga',
+        title: 'Поднятие уровня в одиночку',
+        author: 'Чхугон',
+        cover: 'https://placehold.co/320x460/121e33/93c5fd?text=SOLO+LEVELING',
+        desc: 'Сон Джин-Ву — слабейший охотник E-ранга, который после таинственного двойного подземелья получает уникальную систему прокачки.',
+        tags: ['Манхва', 'Фэнтези', 'Экшен'],
+        demoChapters: [
+          { id: 's1', chapter: '1', title: 'Пробуждение Системы', pages: 4 },
+          { id: 's2', chapter: '2', title: 'Двойное подземелье', pages: 4 },
+          { id: 's3', chapter: '3', title: 'Первая миссия', pages: 4 }
+        ]
+      },
+      {
+        id: 'demo-onepiece',
+        source: 'readmanga',
+        title: 'Ван-Пис',
+        author: 'Эйитиро Ода',
+        cover: 'https://placehold.co/320x460/15262e/67e8f9?text=ONE+PIECE',
+        desc: 'Манки Д. Луффи собирает команду пиратов Соломенной Шляпы и отправляется на Гранд Лайн в поисках легендарного сокровища.',
+        tags: ['Сёнэн', 'Приключения', 'Комедия'],
+        demoChapters: [
+          { id: 'o1', chapter: '1', title: 'На заре приключений', pages: 4 },
+          { id: 'o2', chapter: '2', title: 'Тот самый Луффи', pages: 4 }
+        ]
+      }
+    ];
+
+    const defaultState = {
+      theme: 'dark',
+      activeSource: 'mangadex',
+      enabledSources: ['mangadex', 'mangalib', 'readmanga', 'remanga'],
+      corsProxy: '',
+      reader: {
+        mode: 'vertical', // vertical | horizontal
+        width: 'auto', // auto | full | narrow
+        dim: 0,
+        gap: 0,
+        autoComplete: true,
+        autoSave: true
+      },
+      library: {} // { [mangaId]: { ...manga, status: 'reading'|'plan'|'completed', readChapters: [], lastChapterId, lastChapterNum, updatedAt } }
+    };
+
+    let state = loadState();
+    let currentTab = 'search';
+    let currentLibFilter = 'reading';
+    let currentManga = null;
+    let currentChapters = [];
+    let chaptersSortDesc = true;
+    let readerState = {
+      chapterIndex: 0,
+      pages: [],
+      currentPage: 0,
+      barsVisible: true
+    };
+    let searchTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          reader: { ...defaultState.reader, ...(parsed.reader || {}) },
+          library: parsed.library || {}
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Не удалось сохранить в localStorage', e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // =========================================================================
+    // THEME & NAVIGATION
+    // =========================================================================
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.className = `theme-${theme}`;
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.dataset.theme === theme;
+        btn.classList.toggle('accent-bg', active);
+        btn.classList.toggle('surface-2', !active);
+      });
+      saveState();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['search', 'library', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
+        btn.classList.toggle('accent-soft', active);
+      });
+      const subtitles = {
+        search: 'Поиск • Русский перевод',
+        library: 'Ваши коллекции и прогресс',
+        settings: 'Тема, источники и читалка'
+      };
+      document.getElementById('header-subtitle').textContent = subtitles[tab];
+      if (tab === 'library') renderLibrary();
+      if (tab === 'settings') renderSettings();
+    }
+
+    // =========================================================================
+    // MANGADEX LIVE API (RUSSIAN TRANSLATIONS)
+    // =========================================================================
+    function getLocalized(obj, fallback = '') {
+      if (!obj) return fallback;
+      return obj.ru || obj.en || obj['ja-ro'] || obj.ja || Object.values(obj)[0] || fallback;
+    }
+
+    function getCoverUrl(manga) {
+      const rel = (manga.relationships || []).find(r => r.type === 'cover_art');
+      const fileName = rel?.attributes?.fileName;
+      if (!fileName) return 'https://placehold.co/320x460/1f2330/9ca3af?text=MANGA';
+      return `https://uploads.mangadex.org/covers/${manga.id}/${fileName}.512.jpg`;
+    }
+
+    function getAuthor(manga) {
+      const rel = (manga.relationships || []).find(r => r.type === 'author');
+      return rel?.attributes?.name || 'Неизвестный автор';
+    }
+
+    async function searchMangaDex(query) {
+      const params = new URLSearchParams();
+      params.append('limit', '16');
+      params.append('availableTranslatedLanguage[]', 'ru');
+      params.append('includes[]', 'cover_art');
+      params.append('includes[]', 'author');
+      params.append('contentRating[]', 'safe');
+      params.append('contentRating[]', 'suggestive');
+      if (query && query.trim()) {
+        params.append('title', query.trim());
+        params.append('order[relevance]', 'desc');
+      } else {
+        params.append('order[followedCount]', 'desc');
+      }
+
+      const res = await fetch(`https://api.mangadex.org/manga?${params.toString()}`);
+      if (!res.ok) throw new Error('MangaDex API недоступен');
+      const json = await res.json();
+
+      return (json.data || []).map(m => ({
+        id: `md-${m.id}`,
+        mdId: m.id,
+        source: 'mangadex',
+        title: getLocalized(m.attributes.title, 'Без названия'),
+        author: getAuthor(m),
+        cover: getCoverUrl(m),
+        desc: getLocalized(m.attributes.description, 'Описание отсутствует.'),
+        tags: (m.attributes.tags || []).slice(0, 4).map(t => getLocalized(t.attributes?.name, '')).filter(Boolean)
+      }));
+    }
+
+    async function fetchMangaDexChapters(mdId) {
+      const params = new URLSearchParams();
+      params.append('translatedLanguage[]', 'ru');
+      params.append('limit', '96');
+      params.append('order[chapter]', 'desc');
+      const res = await fetch(`https://api.mangadex.org/manga/${mdId}/feed?${params.toString()}`);
+      if (!res.ok) throw new Error('Ошибка загрузки глав');
+      const json = await res.json();
+
+      // Deduplicate by chapter number keeping first
+      const seen = new Set();
+      const list = [];
+      for (const ch of (json.data || [])) {
+        const num = ch.attributes.chapter || '?';
+        if (seen.has(num) && num !== '?') continue;
+        seen.add(num);
+        list.push({
+          id: ch.id,
+          chapter: num,
+          title: ch.attributes.title || '',
+          externalUrl: ch.attributes.externalUrl || null,
+          source: 'mangadex'
+        });
+      }
+      return list;
+    }
+
+    async function fetchMangaDexPages(chapterId) {
+      const res = await fetch(`https://api.mangadex.org/at-home/server/${chapterId}`);
+      if (!res.ok) throw new Error('Не удалось получить страницы');
+      const json = await res.json();
+      const base = json.baseUrl;
+      const hash = json.chapter.hash;
+      const files = json.chapter.dataSaver?.length ? json.chapter.dataSaver : json.chapter.data;
+      const folder = json.chapter.dataSaver?.length ? 'data-saver' : 'data';
+      return files.map(f => `${base}/${folder}/${hash}/${f}`);
+    }
+
+    function generateDemoPages(mangaTitle, chapterNum, count = 4) {
+      const colors = ['1b1f2e', '221b2e', '1a262c', '26201a'];
+      return Array.from({ length: count }, (_, i) => {
+        const bg = colors[i % colors.length];
+        const label = encodeURIComponent(`${mangaTitle}\nГлава ${chapterNum} • Стр. ${i + 1}`);
+        return `https://placehold.co/800x1180/${bg}/e5e7eb?text=${label}`;
+      });
+    }
+
+    // =========================================================================
+    // SEARCH UI
+    // =========================================================================
+    function renderSourcePills() {
+      const container = document.getElementById('search-source-pills');
+      const activeObj = SOURCES.find(s => s.id === state.activeSource) || SOURCES[0];
+      document.getElementById('active-source-badge').textContent = activeObj.name;
+
+      const enabled = SOURCES.filter(s => state.enabledSources.includes(s.id));
+      container.innerHTML = enabled.map(s => {
+        const active = s.id === state.activeSource;
+        return `
+          <button data-src="${s.id}" class="src-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition active:scale-95 ${active ? 'accent-bg border-transparent shadow-md shadow-violet-600/20' : 'surface border-theme text-muted'}">
+            ${s.live ? '● ' : ''}${escapeHtml(s.name)}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.src-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSource = btn.dataset.src;
+          saveState();
+          renderSourcePills();
+          performSearch(document.getElementById('search-input').value);
+        });
+      });
+    }
+
+    function setSearchNotice(text, tone = 'info') {
+      const el = document.getElementById('search-notice');
+      if (!text) {
+        el.classList.add('hidden');
+        return;
+      }
+      el.classList.remove('hidden');
+      const iconColor = tone === 'warn' ? 'text-amber-400' : 'text-violet-400';
+      el.innerHTML = `
+        <svg class="w-4 h-4 flex-shrink-0 mt-0.5 ${iconColor}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p class="leading-relaxed text-muted">${escapeHtml(text)}</p>
+      `;
+    }
+
+    function renderSkeletons() {
+      const grid = document.getElementById('search-results');
+      grid.innerHTML = Array.from({ length: 6 }, () => `
+        <div class="rounded-2xl overflow-hidden surface border border-theme animate-pulse">
+          <div class="aspect-[2/3] bg-white/5"></div>
+          <div class="p-2.5 space-y-2">
+            <div class="h-3 bg-white/10 rounded w-4/5"></div>
+            <div class="h-2.5 bg-white/5 rounded w-1/2"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMangaGrid(items) {
+      const grid = document.getElementById('search-results');
+      document.getElementById('results-count').textContent = `${items.length} тайтлов`;
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-2 py-12 text-center text-muted text-sm">
+            Ничего не найдено. Попробуйте другое название.
+          </div>
+        `;
+        return;
+      }
+      grid.innerHTML = items.map(m => {
+        const lib = state.library[m.id];
+        const badgeMap = {
+          reading: { label: 'Читаю', cls: 'bg-violet-600' },
+          plan: { label: 'Буду читать', cls: 'bg-amber-600' },
+          completed: { label: 'Прочитано', cls: 'bg-emerald-600' }
+        };
+        const statusBadge = lib ? badgeMap[lib.status] : null;
+        return `
+          <article data-id="${escapeHtml(m.id)}" class="manga-card animate-fade-up rounded-2xl overflow-hidden surface border border-theme flex flex-col cursor-pointer active:scale-[0.98] transition">
+            <div class="relative aspect-[2/3] bg-black/30 overflow-hidden">
+              <img src="${escapeHtml(m.cover)}" alt="${escapeHtml(m.title)}" loading="lazy"
+                onerror="this.src='https://placehold.co/320x460/1f2330/9ca3af?text=NO+COVER'"
+                class="w-full h-full object-cover" />
+              ${statusBadge ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white ${statusBadge.cls} shadow">${statusBadge.label}</span>` : ''}
+              <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-md text-[9px] font-semibold bg-black/70 text-white/90 uppercase">${escapeHtml(m.source)}</span>
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between">
+              <h3 class="text-[13px] font-semibold leading-snug line-clamp-2">${escapeHtml(m.title)}</h3>
+              <p class="text-[11px] text-muted mt-1 truncate">${escapeHtml(m.author || '')}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.manga-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = items.find(x => x.id === card.dataset.id);
+          if (item) openDetailsModal(item);
+        });
+      });
+    }
+
+    async function performSearch(rawQuery = '') {
+      const q = (rawQuery || '').trim();
+      document.getElementById('btn-clear-search').classList.toggle('hidden', !q);
+      document.getElementById('results-title').textContent = q ? `Результаты: «${q}»` : 'Популярное на русском';
+      renderSkeletons();
+      setSearchNotice('');
+
+      if (state.activeSource === 'mangadex') {
+        try {
+          const items = await searchMangaDex(q);
+          renderMangaGrid(items);
+          return;
+        } catch (err) {
+          setSearchNotice('Не удалось подключиться к MangaDex API. Показан локальный демо-каталог.', 'warn');
+        }
+      } else {
+        const srcName = (SOURCES.find(s => s.id === state.activeSource) || {}).name || state.activeSource;
+        if (!state.corsProxy) {
+          setSearchNotice(`Источник ${srcName} защищён CORS. Добавьте CORS-прокси в Настройках или используйте MangaDex RU (работает напрямую). Показан демо-каталог.`, 'warn');
+        } else {
+          setSearchNotice(`Прокси настроен для ${srcName}, но прямой парсер HTML зависит от структуры сайта. Ниже показаны подходящие тайтлы из демо-каталога.`, 'info');
+        }
+      }
+
+      const filtered = DEMO_CATALOG.filter(m =>
+        !q || m.title.toLowerCase().includes(q.toLowerCase()) || m.author.toLowerCase().includes(q.toLowerCase())
+      );
+      renderMangaGrid(filtered.length ? filtered : DEMO_CATALOG);
+    }
+
+    // =========================================================================
+    // LIBRARY TAB
+    // =========================================================================
+    function updateLibraryCounts() {
+      const all = Object.values(state.library);
+      document.getElementById('count-reading').textContent = all.filter(x => x.status === 'reading').length;
+      document.getElementById('count-plan').textContent = all.filter(x => x.status === 'plan').length;
+      document.getElementById('count-completed').textContent = all.filter(x => x.status === 'completed').length;
+    }
+
+    function renderLibrary() {
+      updateLibraryCounts();
+      document.querySelectorAll('.col-tab').forEach(btn => {
+        const active = btn.dataset.col === currentLibFilter;
+        btn.classList.toggle('accent-bg', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+
+      const listEl = document.getElementById('library-list');
+      const items = Object.values(state.library)
+        .filter(x => x.status === currentLibFilter)
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      if (!items.length) {
+        const emptyText = {
+          reading: 'В коллекции «Читаю» пока пусто',
+          plan: 'В коллекции «Буду читать» пока пусто',
+          completed: 'В коллекции «Прочитано» пока пусто'
+        };
+        listEl.innerHTML = `
+          <div class="py-16 text-center space-y-2">
+            <p class="text-sm font-medium text-muted">${emptyText[currentLibFilter]}</p>
+            <button id="btn-go-search" class="px-4 py-2 rounded-xl accent-soft text-xs font-semibold">Перейти к поиску</button>
+          </div>
+        `;
+        document.getElementById('btn-go-search')?.addEventListener('click', () => switchTab('search'));
+        return;
+      }
+
+      listEl.innerHTML = items.map(m => `
+        <div class="lib-card surface border border-theme rounded-2xl p-2.5 flex gap-3 items-center animate-fade-up">
+          <img src="${escapeHtml(m.cover)}" alt="" data-id="${escapeHtml(m.id)}"
+            onerror="this.src='https://placehold.co/120x170/1f2330/9ca3af?text=MANGA'"
+            class="lib-open w-14 h-20 rounded-xl object-cover flex-shrink-0 cursor-pointer bg-black/30" />
+          <div class="flex-1 min-w-0">
+            <h3 data-id="${escapeHtml(m.id)}" class="lib-open text-[13px] font-semibold truncate cursor-pointer">${escapeHtml(m.title)}</h3>
+            <p class="text-[11px] text-muted mt-0.5 truncate">
+              ${m.lastChapterNum ? `Последняя: гл. ${escapeHtml(m.lastChapterNum)}` : 'Ещё не начата'}
+              ${m.readChapters?.length ? ` • Прочитано: ${m.readChapters.length}` : ''}
+            </p>
+            <div class="flex items-center gap-1.5 mt-2">
+              <select data-id="${escapeHtml(m.id)}" class="lib-status-select px-2 py-1 rounded-lg surface-2 border border-theme text-[11px] font-medium">
+                <option value="reading" ${m.status === 'reading' ? 'selected' : ''}>Читаю</option>
+                <option value="plan" ${m.status === 'plan' ? 'selected' : ''}>Буду читать</option>
+                <option value="completed" ${m.status === 'completed' ? 'selected' : ''}>Прочитано</option>
+              </select>
+              <button data-id="${escapeHtml(m.id)}" class="lib-open px-2.5 py-1 rounded-lg accent-soft text-[11px] font-semibold">Открыть</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.lib-open').forEach(el => {
+        el.addEventListener('click', () => {
+          const m = state.library[el.dataset.id];
+          if (m) openDetailsModal(m);
+        });
+      });
+
+      listEl.querySelectorAll('.lib-status-select').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const m = state.library[sel.dataset.id];
+          if (!m) return;
+          m.status = sel.value;
+          m.updatedAt = Date.now();
+          saveState();
+          renderLibrary();
+          showToast('Статус обновлён');
+        });
+      });
+    }
+
+    // =========================================================================
+    // DETAILS MODAL
+    // =========================================================================
+    function syncStatusButtons() {
+      const entry = currentManga ? state.library[currentManga.id] : null;
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        const active = entry?.status === btn.dataset.status;
+        btn.classList.toggle('accent-bg', active);
+        btn.classList.toggle('border-transparent', active);
+        btn.classList.toggle('surface-2', !active);
+      });
+      document.getElementById('btn-remove-status').classList.toggle('hidden', !entry);
+      const readBtn = document.getElementById('btn-read-primary');
+      readBtn.textContent = entry?.lastChapterNum ? `Продолжить (гл. ${entry.lastChapterNum})` : 'Читать';
+    }
+
+    async function openDetailsModal(manga) {
+      currentManga = manga;
+      const modal = document.getElementById('details-modal');
+      modal.classList.remove('hidden');
+
+      document.getElementById('detail-cover').src = manga.cover;
+      document.getElementById('detail-title').textContent = manga.title;
+      document.getElementById('detail-author').textContent = manga.author || 'Неизвестный автор';
+      document.getElementById('detail-source-badge').textContent = manga.source === 'mangadex' ? 'MangaDex RU' : manga.source.toUpperCase();
+      document.getElementById('detail-tags').innerHTML = (manga.tags || []).slice(0, 4).map(t =>
+        `<span class="px-2 py-0.5 rounded-md surface-2 border border-theme text-[10px] font-medium">${escapeHtml(t)}</span>`
+      ).join('');
+      const descEl = document.getElementById('detail-desc');
+      descEl.textContent = manga.desc || 'Описание отсутствует.';
+      descEl.classList.add('line-clamp-3');
+      document.getElementById('btn-toggle-desc').textContent = 'Показать полностью';
+
+      syncStatusButtons();
+
+      const chListEl = document.getElementById('detail-chapters-list');
+      chListEl.innerHTML = `<div class="py-6 text-center text-xs text-muted">Загрузка глав...</div>`;
+      document.getElementById('detail-chapters-count').textContent = '';
+
+      if (manga.source === 'mangadex' && manga.mdId) {
+        try {
+          currentChapters = await fetchMangaDexChapters(manga.mdId);
+        } catch (e) {
+          currentChapters = [];
+        }
+      } else {
+        currentChapters = (manga.demoChapters || [
+          { id: 'c1', chapter: '1', title: 'Начало истории', pages: 4 },
+          { id: 'c2', chapter: '2', title: 'Новый вызов', pages: 4 }
+        ]).map(c => ({ ...c, source: 'demo' }));
+      }
+      renderChaptersList();
+    }
+
+    function renderChaptersList() {
+      const chListEl = document.getElementById('detail-chapters-list');
+      document.getElementById('detail-chapters-count').textContent = `(${currentChapters.length})`;
+      document.getElementById('btn-sort-chapters').textContent = chaptersSortDesc ? 'Сначала новые' : 'Сначала старые';
+
+      if (!currentChapters.length) {
+        chListEl.innerHTML = `<div class="py-6 text-center text-xs text-muted">Русские главы для этого тайтла не найдены.</div>`;
+        return;
+      }
+
+      const sorted = [...currentChapters].sort((a, b) => {
+        const na = parseFloat(a.chapter) || 0;
+        const nb = parseFloat(b.chapter) || 0;
+        return chaptersSortDesc ? nb - na : na - nb;
+      });
+
+      const readSet = new Set(state.library[currentManga?.id]?.readChapters || []);
+
+      chListEl.innerHTML = sorted.map((ch, idx) => {
+        const isRead = readSet.has(ch.id);
+        return `
+          <button data-ch-id="${escapeHtml(ch.id)}" class="chapter-row w-full text-left px-3 py-2.5 rounded-xl border border-theme flex items-center justify-between gap-2 active:scale-[0.99] transition ${isRead ? 'surface-2 opacity-65' : 'surface'}">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold truncate">Глава ${escapeHtml(ch.chapter)}${ch.title ? ` — ${escapeHtml(ch.title)}` : ''}</p>
+              ${ch.externalUrl ? `<p class="text-[10px] text-amber-400">Внешняя ссылка</p>` : ''}
+            </div>
+            <span class="text-[10px] font-semibold flex-shrink-0 ${isRead ? 'text-emerald-400' : 'text-violet-400'}">
+              ${isRead ? '✓ Прочитано' : 'Читать'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      chListEl.querySelectorAll('.chapter-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chId = btn.dataset.chId;
+          const idx = currentChapters.findIndex(c => c.id === chId);
+          if (idx >= 0) openReader(idx);
+        });
+      });
+    }
+
+    function setMangaStatus(status) {
+      if (!currentManga) return;
+      const existing = state.library[currentManga.id] || {};
+      state.library[currentManga.id] = {
+        ...currentManga,
+        readChapters: existing.readChapters || [],
+        lastChapterId: existing.lastChapterId || null,
+        lastChapterNum: existing.lastChapterNum || null,
+        status,
+        updatedAt: Date.now()
+      };
+      saveState();
+      syncStatusButtons();
+      updateLibraryCounts();
+      const labels = { reading: 'Читаю', plan: 'Буду читать', completed: 'Прочитано' };
+      showToast(`Добавлено в «${labels[status]}»`);
+    }
+
+    // =========================================================================
+    // FULL-SCREEN READER
+    // =========================================================================
+    function applyReaderVisuals() {
+      document.getElementById('reader-dim-layer').style.opacity = (state.reader.dim / 100).toFixed(2);
+      document.getElementById('reader-dim-val').textContent = `${state.reader.dim}%`;
+      document.getElementById('reader-dim-range').value = state.reader.dim;
+      document.getElementById('reader-gap-val').textContent = `${state.reader.gap} px`;
+      document.getElementById('reader-gap-range').value = state.reader.gap;
+
+      document.querySelectorAll('.rmode-btn').forEach(b => {
+        const active = b.dataset.rmode === state.reader.mode;
+        b.classList.toggle('accent-bg', active);
+        b.classList.toggle('border-transparent', active);
+      });
+      document.querySelectorAll('.rwidth-btn').forEach(b => {
+        const active = b.dataset.rwidth === state.reader.width;
+        b.classList.toggle('accent-bg', active);
+        b.classList.toggle('border-transparent', active);
+      });
+    }
+
+    function toggleReaderBars(force) {
+      readerState.barsVisible = typeof force === 'boolean' ? force : !readerState.barsVisible;
+      document.getElementById('reader-top-bar').style.transform = readerState.barsVisible ? 'translateY(0)' : 'translateY(-100%)';
+      document.getElementById('reader-bottom-bar').style.transform = readerState.barsVisible ? 'translateY(0)' : 'translateY(100%)';
+      if (!readerState.barsVisible) {
+        document.getElementById('reader-settings-panel').classList.add('hidden');
+      }
+    }
+
+    function renderReaderPages() {
+      const container = document.getElementById('reader-pages');
+      const pages = readerState.pages;
+      const widthCls = state.reader.width === 'full' ? 'w-full' : state.reader.width === 'narrow' ? 'w-[84%] max-w-[360px]' : 'w-full max-w-[720px]';
+
+      if (!pages.length) {
+        container.innerHTML = `<div class="p-8 text-center text-gray-300 text-sm">Страницы не найдены.</div>`;
+        return;
+      }
+
+      if (state.reader.mode === 'vertical') {
+        container.style.gap = `${state.reader.gap}px`;
+        container.innerHTML = pages.map((src, i) => `
+          <img src="${escapeHtml(src)}" alt="Стр. ${i + 1}" loading="lazy"
+            class="${widthCls} h-auto block select-none bg-zinc-900"
+            onerror="this.src='https://placehold.co/800x1100/18181b/a1a1aa?text=Ошибка+загрузки+стр.+${i + 1}'" />
+        `).join('');
+        document.getElementById('reader-progress-text').textContent = `${pages.length} стр.`;
+      } else {
+        container.style.gap = '0px';
+        const src = pages[readerState.currentPage] || pages[0];
+        container.innerHTML = `
+          <div class="w-full min-h-dvh flex items-center justify-center relative">
+            <img src="${escapeHtml(src)}" alt="Стр. ${readerState.currentPage + 1}"
+              class="${widthCls} max-h-dvh object-contain select-none" />
+          </div>
+        `;
+        document.getElementById('reader-progress-text').textContent = `${readerState.currentPage + 1} / ${pages.length}`;
+      }
+    }
+
+    async function openReader(chapterIndex) {
+      const ch = currentChapters[chapterIndex];
+      if (!ch) return;
+
+      if (ch.externalUrl) {
+        window.open(ch.externalUrl, '_blank', 'noopener');
+        return;
+      }
+
+      readerState.chapterIndex = chapterIndex;
+      readerState.currentPage = 0;
+      document.getElementById('reader-overlay').classList.remove('hidden');
+      document.getElementById('reader-manga-title').textContent = currentManga.title;
+      document.getElementById('reader-chapter-title').textContent = `Глава ${ch.chapter}${ch.title ? ` — ${ch.title}` : ''}`;
+      document.getElementById('reader-pages').innerHTML = `<div class="p-10 text-center text-gray-300 text-sm">Загрузка страниц...</div>`;
+      toggleReaderBars(true);
+      applyReaderVisuals();
+
+      // Update prev/next buttons
+      document.getElementById('btn-prev-chapter').disabled = chapterIndex >= currentChapters.length - 1;
+      document.getElementById('btn-next-chapter').disabled = chapterIndex <= 0;
+
+      // Save progress
+      if (state.reader.autoSave) {
+        if (!state.library[currentManga.id]) {
+          state.library[currentManga.id] = {
+            ...currentManga,
+            status: 'reading',
+            readChapters: [],
+            updatedAt: Date.now()
+          };
+        }
+        const entry = state.library[currentManga.id];
+        if (!entry.readChapters.includes(ch.id)) entry.readChapters.push(ch.id);
+        entry.lastChapterId = ch.id;
+        entry.lastChapterNum = ch.chapter;
+        entry.updatedAt = Date.now();
+        if (state.reader.autoComplete && chapterIndex === 0 && currentChapters.length > 1) {
+          entry.status = 'completed';
+          showToast('Последняя глава — статус «Прочитано»');
+        }
+        saveState();
+        syncStatusButtons();
+        renderChaptersList();
+      }
+
+      try {
+        if (ch.source === 'mangadex') {
+          readerState.pages = await fetchMangaDexPages(ch.id);
+        } else {
+          readerState.pages = generateDemoPages(currentManga.title, ch.chapter, ch.pages || 4);
+        }
+      } catch (e) {
+        readerState.pages = generateDemoPages(currentManga.title, ch.chapter, 4);
+        showToast('Показаны демо-страницы');
+      }
+
+      document.getElementById('reader-scroll-area').scrollTop = 0;
+      renderReaderPages();
+    }
+
+    // =========================================================================
+    // SETTINGS TAB
+    // =========================================================================
+    function renderSettings() {
+      applyTheme(state.theme);
+      document.getElementById('cors-proxy-input').value = state.corsProxy || '';
+      document.getElementById('setting-default-mode').value = state.reader.mode;
+      document.getElementById('setting-auto-complete').checked = !!state.reader.autoComplete;
+      document.getElementById('setting-auto-save').checked = !!state.reader.autoSave;
+
+      const srcBox = document.getElementById('settings-sources');
+      srcBox.innerHTML = SOURCES.map(s => {
+        const checked = state.enabledSources.includes(s.id);
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl surface-2 border border-theme">
+            <div class="min-w-0 pr-2">
+              <p class="text-xs font-semibold flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full ${s.live ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                ${escapeHtml(s.name)}
+              </p>
+              <p class="text-[11px] text-muted truncate">${escapeHtml(s.desc)}</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+              <input type="checkbox" data-src-id="${s.id}" class="src-toggle sr-only peer" ${checked ? 'checked' : ''} ${s.id === 'mangadex' ? 'disabled' : ''} />
+              <div class="w-9 h-5 bg-gray-600/50 rounded-full peer peer-checked:bg-violet-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-[16px]"></div>
+            </label>
+          </div>
+        `;
+      }).join('');
+
+      srcBox.querySelectorAll('.src-toggle').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const id = chk.dataset.srcId;
+          if (chk.checked && !state.enabledSources.includes(id)) {
+            state.enabledSources.push(id);
+          } else if (!chk.checked) {
+            state.enabledSources = state.enabledSources.filter(x => x !== id);
+            if (state.activeSource === id) state.activeSource = 'mangadex';
+          }
+          saveState();
+          renderSourcePills();
+        });
+      });
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      // Bottom nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-quick-source').addEventListener('click', () => switchTab('settings'));
+
+      // Search input (debounced live)
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => performSearch(searchInput.value), 420);
+      });
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          clearTimeout(searchTimer);
+          performSearch(searchInput.value);
+        }
+      });
+      document.getElementById('btn-clear-search').addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+      });
+      document.querySelectorAll('.quick-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          searchInput.value = btn.dataset.q;
+          performSearch(btn.dataset.q);
+        });
+      });
+
+      // Library collection tabs
+      document.querySelectorAll('.col-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLibFilter = btn.dataset.col;
+          renderLibrary();
+        });
+      });
+
+      // Details modal
+      document.getElementById('btn-close-details').addEventListener('click', () => {
+        document.getElementById('details-modal').classList.add('hidden');
+      });
+      document.getElementById('details-modal').addEventListener('click', e => {
+        if (e.target.id === 'details-modal') {
+          document.getElementById('details-modal').classList.add('hidden');
+        }
+      });
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', () => setMangaStatus(btn.dataset.status));
+      });
+      document.getElementById('btn-remove-status').addEventListener('click', () => {
+        if (!currentManga) return;
+        delete state.library[currentManga.id];
+        saveState();
+        syncStatusButtons();
+        updateLibraryCounts();
+        showToast('Удалено из коллекции');
+      });
+      document.getElementById('btn-toggle-desc').addEventListener('click', e => {
+        const desc = document.getElementById('detail-desc');
+        const expanded = desc.classList.toggle('line-clamp-3');
+        e.target.textContent = expanded ? 'Показать полностью' : 'Свернуть';
+      });
+      document.getElementById('btn-sort-chapters').addEventListener('click', () => {
+        chaptersSortDesc = !chaptersSortDesc;
+        renderChaptersList();
+      });
+      document.getElementById('btn-read-primary').addEventListener('click', () => {
+        if (!currentChapters.length) return showToast('Нет доступных глав');
+        const lastId = state.library[currentManga?.id]?.lastChapterId;
+        const foundIdx = lastId ? currentChapters.findIndex(c => c.id === lastId) : currentChapters.length - 1;
+        openReader(foundIdx >= 0 ? foundIdx : currentChapters.length - 1);
+      });
+
+      // Reader events
+      document.getElementById('btn-close-reader').addEventListener('click', () => {
+        document.getElementById('reader-overlay').classList.add('hidden');
+      });
+      document.getElementById('btn-toggle-reader-settings').addEventListener('click', () => {
+        document.getElementById('reader-settings-panel').classList.toggle('hidden');
+      });
+      document.getElementById('btn-close-rsettings').addEventListener('click', () => {
+        document.getElementById('reader-settings-panel').classList.add('hidden');
+      });
+      document.getElementById('reader-scroll-area').addEventListener('click', e => {
+        if (state.reader.mode === 'horizontal') {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          if (x < rect.width * 0.28) {
+            if (readerState.currentPage > 0) {
+              readerState.currentPage--;
+              renderReaderPages();
+            }
+            return;
+          }
+          if (x > rect.width * 0.72) {
+            if (readerState.currentPage < readerState.pages.length - 1) {
+              readerState.currentPage++;
+              renderReaderPages();
+            }
+            return;
+          }
+        }
+        toggleReaderBars();
+      });
+      document.getElementById('btn-prev-chapter').addEventListener('click', () => {
+        if (readerState.chapterIndex < currentChapters.length - 1) openReader(readerState.chapterIndex + 1);
+      });
+      document.getElementById('btn-next-chapter').addEventListener('click', () => {
+        if (readerState.chapterIndex > 0) openReader(readerState.chapterIndex - 1);
+      });
+      document.querySelectorAll('.rmode-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.reader.mode = b.dataset.rmode;
+          saveState();
+          applyReaderVisuals();
+          renderReaderPages();
+        });
+      });
+      document.querySelectorAll('.rwidth-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.reader.width = b.dataset.rwidth;
+          saveState();
+          applyReaderVisuals();
+          renderReaderPages();
+        });
+      });
+      document.getElementById('reader-dim-range').addEventListener('input', e => {
+        state.reader.dim = Number(e.target.value);
+        applyReaderVisuals();
+        saveState();
+      });
+      document.getElementById('reader-gap-range').addEventListener('input', e => {
+        state.reader.gap = Number(e.target.value);
+        applyReaderVisuals();
+        renderReaderPages();
+        saveState();
+      });
+
+      // Settings events
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+      document.getElementById('cors-proxy-input').addEventListener('change', e => {
+        state.corsProxy = e.target.value.trim();
+        saveState();
+        showToast('CORS-прокси сохранён');
+      });
+      document.getElementById('setting-default-mode').addEventListener('change', e => {
+        state.reader.mode = e.target.value;
+        saveState();
+      });
+      document.getElementById('setting-auto-complete').addEventListener('change', e => {
+        state.reader.autoComplete = e.target.checked;
+        saveState();
+      });
+      document.getElementById('setting-auto-save').addEventListener('change', e => {
+        state.reader.autoSave = e.target.checked;
+        saveState();
+      });
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'mangareader-backup.json';
+        a.click();
+        showToast('Резервная копия скачана');
+      });
+      document.getElementById('input-import').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (imported.library) {
+              state = { ...state, ...imported };
+              saveState();
+              applyTheme(state.theme);
+              renderSourcePills();
+              updateLibraryCounts();
+              showToast('Библиотека импортирована');
+            }
+          } catch {
+            showToast('Ошибка чтения файла JSON');
+          }
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById('btn-clear-library').addEventListener('click', () => {
+        state.library = {};
+        saveState();
+        updateLibraryCounts();
+        renderLibrary();
+        showToast('Библиотека очищена');
+      });
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme);
+      renderSourcePills();
+      updateLibraryCounts();
+      bindEvents();
+      switchTab('search');
+      performSearch('');
+    });
+  </script>
+</body>
+</html>
